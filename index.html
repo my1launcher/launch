@@ -10,6 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<script>
+(function () { var t = ""; try { t = JSON.parse(localStorage.getItem("cw_theme") || "\"\""); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t); })();
+</script>
+<meta name="color-scheme" content="light dark">
 <style>
   /* Proxima Nova Bold.
      It is a licensed font, so it can't be bundled here. This uses it if it is installed on the device.
@@ -50,6 +56,18 @@
   .bg .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.28), rgba(255,255,255,0) 60%); }
   @media (prefers-reduced-motion: reduce) { .bg * { animation: none !important; } }
 
+  /* ===== Dark mode: the same yellow / green / cyan, just deep and dim ===== */
+  html[data-theme="dark"] body { background: linear-gradient(160deg, #343114 0%, #1c3a17 45%, #15383d 100%); }
+  html[data-theme="dark"] .bg { background: linear-gradient(160deg, #343114 0%, #1c3a17 45%, #15383d 100%); }
+  html[data-theme="dark"] .bg .shade { background: radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.05), rgba(0,0,0,0) 60%); }
+  html[data-theme="dark"] .banner, html[data-theme="dark"] .searchpanel, html[data-theme="dark"] .sortmenu { border-color: rgba(90,170,255,0.55); }
+  html[data-theme="dark"] .tile { box-shadow: 0 4px 14px rgba(0,0,0,0.55); }
+  #themeBtn svg { width: 20px; height: 20px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  #themeBtn .sun { display: none; }
+  html[data-theme="dark"] #themeBtn .sun { display: block; }
+  html[data-theme="dark"] #themeBtn .moon { display: none; }
+  body, .banner, .searchpanel, .sortmenu { transition: background-color .3s, border-color .3s; }
+
   /* Top banner: logo and notice in one pill, on a dark background so the logo's white text shows */
   .banner {
     display: flex;
@@ -64,7 +82,31 @@
     font-size: clamp(12px, 1.9vmin, 16px);
     margin-bottom: 12px;
   }
-  .banner img { height: 60px; width: auto; display: block; }
+  /* Top bar: a clean rounded pill. The logo sits on its own dark tile, then a divider, then the icon buttons. */
+  .banner { gap: 4px; padding: 6px 12px 6px 6px; background: #fff; border: 0; border-radius: 22px; box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+  .banner .logo-link { background: radial-gradient(circle at 20% 50%, #1f3346, #0d1722); border-radius: 16px; padding: 2px 10px; }
+  .bardiv { width: 2px; align-self: stretch; margin: 6px 8px; background: rgba(20,40,80,0.12); border-radius: 2px; }
+  .banner .searchbtn { width: 44px; height: 44px; background: transparent; }
+  .banner .searchbtn:hover, .banner .searchbtn[aria-expanded="true"] { background: rgba(20,60,140,0.12); transform: scale(1.06); }
+  .banner .searchbtn svg { stroke: #17376b; }
+  html[data-theme="dark"] .banner { background: #0f1c2a; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+  html[data-theme="dark"] .bardiv { background: rgba(255,255,255,0.16); }
+  html[data-theme="dark"] .banner .searchbtn:hover, html[data-theme="dark"] .banner .searchbtn[aria-expanded="true"] { background: rgba(255,255,255,0.16); }
+  html[data-theme="dark"] .banner .searchbtn svg { stroke: #fff; }
+  .banner img { height: 52px; width: auto; display: block; }
+
+  /* ===== In a game (wide screens): the bar becomes a small card at the top of the left column: logo on top, search + brightness underneath ===== */
+  .side.left:has(.bannerwrap) { align-self: stretch; }
+  .bannerwrap.incard { align-self: auto; width: 110px; margin-bottom: 0; }
+  .bannerwrap.incard .banner { display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: 110px; padding: 0; margin: 0; border-radius: 18px; overflow: hidden; }
+  .bannerwrap.incard .logo-link { grid-column: 1 / -1; border-radius: 0; padding: 6px 4px; display: grid; place-items: center; }
+  .bannerwrap.incard .logo-link:hover { transform: none; }
+  .bannerwrap.incard .banner img { height: 62px; }
+  .bannerwrap.incard .bardiv, .bannerwrap.incard .sortwrap { display: none; }
+  .bannerwrap.incard .searchbtn { width: 100%; height: 44px; border-radius: 0; transform: none !important; }
+  .bannerwrap.incard #themeBtn { border-left: 2px solid rgba(20,40,80,0.12); }
+  html[data-theme="dark"] .bannerwrap.incard #themeBtn { border-left-color: rgba(255,255,255,0.16); }
+  .bannerwrap.incard .searchpanel { left: 0; transform: none; top: calc(100% + 8px); }
   .logo-link { display: block; border-radius: 12px; transition: transform 0.15s ease; }
   .logo-link:hover { transform: scale(1.06); }
   .logo-link:focus-visible { outline: 3px solid #3d8bff; outline-offset: 3px; }
@@ -296,6 +338,21 @@
   .center .bar button { display: inline-flex; align-items: center; gap: 6px; }
   .center .bar button.icon { padding: 6px 10px; }
   .center .bar button svg { display: block; flex: 0 0 auto; }
+  #btnSlow { width: auto; min-width: 34px; padding: 0 9px; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+  #btnSlow.on { background: #ffd23f; color: #1a2a22; }
+  #btnSlow:disabled { opacity: .35; cursor: not-allowed; }
+  #btnAuto.on { background: #ffd23f; color: #1a2a22; }
+  #btnAuto:disabled { opacity: .35; cursor: not-allowed; }
+  .acstrip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 12px; background: #132336; color: #e8f1fb; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .acstrip.hidden { display: none; }
+  .acstrip .aclabel { font-weight: 700; }
+  .acstrip input { width: 110px; padding: 6px 10px; border-radius: 10px; border: 2px solid rgba(120,190,255,0.5); background: #fff; color: #1d2b22; font: inherit; font-size: 14px; }
+  .acstrip input:focus { outline: none; border-color: #3d8bff; }
+  .acstrip button { padding: 6px 16px; border: 0; border-radius: 10px; background: #3ddc84; color: #0b1a12; font: inherit; font-size: 13px; cursor: pointer; }
+  .acstrip button.stop { background: #ff5a5a; color: #fff; }
+  .acstrip .acread { flex: 1 1 180px; min-width: 0; opacity: .8; font-size: 12px; }
+  #btnReload.spin svg { animation: cwspin .5s ease; }
+  @keyframes cwspin { to { transform: rotate(360deg); } }
   .center .bar button:hover { background: rgba(255,255,255,0.26); }
   .center .bar button.close { background: #ff5a5a; }
   .center .bar button.close:hover { background: #ff7676; }
@@ -320,7 +377,7 @@
     background: rgba(13,23,34,0.78);
   }
   .sortwrap { position: relative; display: inline-flex; }
-  #sortBtn svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2.4; stroke-linecap: round; }
+  #sortBtn svg { width: 22px; height: 22px; fill: none; stroke-width: 2.4; stroke-linecap: round; }
   .sortmenu { position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%); z-index: 60; min-width: 170px; padding: 6px;
               background: rgba(14,22,34,0.97); border: 2px solid #2b6fd6; border-radius: 16px; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
   .sortmenu.hidden { display: none; }
@@ -425,12 +482,13 @@
   <a class="logo-link" href="./" id="homeLink" aria-label="Back to the ChatWorld's Launcher home page">
     <img id="bannerLogo" alt="ChatWorld's Launcher">
   </a>
+  <span class="bardiv" aria-hidden="true"></span>
   <button type="button" class="searchbtn" id="searchBtn" title="Search games (/)" aria-label="Search games" aria-expanded="false" aria-controls="searchPanel">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
   </button>
+  <button type="button" class="searchbtn" id="themeBtn" title="Switch to dark mode" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.3" y1="5.3" x2="7" y2="7"/><line x1="17" y1="17" x2="18.7" y2="18.7"/><line x1="5.3" y1="18.7" x2="7" y2="17"/><line x1="17" y1="7" x2="18.7" y2="5.3"/></svg></button>
   <span class="sortwrap"><button type="button" class="searchbtn" id="sortBtn" title="Sort games" aria-label="Sort games" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="4" y1="17" x2="10" y2="17"/></svg></button>
     <div class="sortmenu hidden" id="sortMenu" role="menu"></div></span>
-  <span>Some games might load a bit slow</span>
 </div>
 <div class="searchpanel hidden" id="searchPanel" role="dialog" aria-label="Search games">
   <input id="searchInput" type="search" placeholder="Search games" autocomplete="off" aria-label="Search games">
@@ -444,9 +502,19 @@
     <div class="center">
       <div class="bar">
         <div class="title"><span id="playerTitle"></span><small id="playerStatus">loading...</small></div>
+        <button type="button" id="btnReload" class="icon" title="Restart this game" aria-label="Restart this game"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><polyline points="20 4 20 9 15 9"/></svg></button>
+        <button type="button" id="btnSlow" class="icon slow" title="Game speed: normal. Click for slow mode" aria-label="Game speed">1&times;</button>
+        <button type="button" id="btnAuto" class="icon" title="Autoclicker" aria-label="Autoclicker" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"/></svg></button>
         <button type="button" id="btnLink" class="icon" title="Copy link to this game" aria-label="Copy link to this game"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button>
         <button type="button" id="btnFull" class="icon" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         <button type="button" id="btnClose" class="close icon" title="Close game" aria-label="Close game"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>
+      <div class="acstrip hidden" id="acStrip">
+        <span class="aclabel">Autoclicker</span>
+        <input type="number" id="acRate" min="1" max="100000" step="1" value="1000" inputmode="numeric" aria-label="Clicks per second">
+        <span class="acunit">clicks/sec</span>
+        <button type="button" id="acGo">Start</button>
+        <span class="acread" id="acRead">Clicks wherever your mouse is over the game.</span>
       </div>
       <div class="frameBox">
         <div class="loader hidden indet" id="loader" role="status" aria-live="polite">
@@ -799,6 +867,41 @@
     }
   }
 
+  /* ---------- slow mode: slows a game's clock (animation frames, timers, performance.now, Date.now) by making time run slower for that game ---------- */
+  const SLOWS = [1, 0.75, 0.5, 0.25];
+  let slowF = 1;
+  const slowBtn = $("btnSlow");
+  function slowScript() {
+    return "<script>(function(){var w=window,S=w.__cw={f:" + slowF + "};var oRAF=w.requestAnimationFrame.bind(w),oST=w.setTimeout.bind(w),oCT=w.clearTimeout.bind(w),oSI=w.setInterval.bind(w),oCI=w.clearInterval.bind(w),pn=performance.now.bind(performance),dn=Date.now;" +
+      "var t0=pn(),d0=dn(),vt=0,last=t0;function adv(){var r=pn();vt+=(r-last)*S.f;last=r;return vt;}" +
+      "performance.now=function(){return t0+adv();};Date.now=function(){return d0+adv();};" +
+      "var q=[],ids=0,acc=0,run=false;function loop(){oRAF(function(){acc+=Math.min(1,S.f);if(acc>=0.999){acc-=1;var cbs=q;q=[];var t=t0+adv();for(var i=0;i<cbs.length;i++){if(!cbs[i].c){try{cbs[i].cb(t);}catch(e){oST(function(){throw e;},0);}}}}loop();});}" +
+      "w.requestAnimationFrame=function(cb){if(!run){run=true;loop();}var o={id:++ids,cb:cb,c:false};q.push(o);return o.id;};" +
+      "w.cancelAnimationFrame=function(id){for(var i=0;i<q.length;i++){if(q[i].id===id){q[i].c=true;}}};" +
+      "w.setTimeout=function(fn,d){var a=[].slice.call(arguments,2);if(typeof fn!=='function')return oST(fn,d);return oST(function(){fn.apply(null,a);},(d||0)/Math.max(S.f,0.05));};" +
+      "var iv={},ivn=0;w.setInterval=function(fn,d){if(typeof fn!=='function')return oSI(fn,d);var a=[].slice.call(arguments,2),id=++ivn+1e9;(function tick(){iv[id]=oST(function(){if(!(id in iv))return;fn.apply(null,a);if(id in iv)tick();},(d||0)/Math.max(S.f,0.05));})();return id;};" +
+      "w.clearInterval=function(id){if(id in iv){oCT(iv[id]);delete iv[id];}else oCI(id);};})();<\/script>";
+  }
+  function withSlow(doc) {
+    const m = /<head[^>]*>/i.exec(doc);
+    if (m) return doc.slice(0, m.index + m[0].length) + slowScript() + doc.slice(m.index + m[0].length);
+    const d = /<!doctype[^>]*>/i.exec(doc);
+    if (d) return doc.slice(0, d.index + d[0].length) + slowScript() + doc.slice(d.index + d[0].length);
+    return slowScript() + doc;
+  }
+  function updateSlowBtn() {
+    const can = !!(current && current.doc);
+    slowBtn.disabled = !!current && !can;
+    slowBtn.innerHTML = slowF === 1 ? "1&times;" : (slowF + "&times;");
+    slowBtn.classList.toggle("on", slowF !== 1);
+    slowBtn.title = !current || can ? (slowF === 1 ? "Game speed: normal. Click for slow mode" : "Slow mode: " + slowF + "\u00d7 speed. Click to change") : "Slow mode is not available for this game";
+  }
+  slowBtn.addEventListener("click", () => {
+    slowF = SLOWS[(SLOWS.indexOf(slowF) + 1) % SLOWS.length];
+    try { const c = pFrame.contentWindow && pFrame.contentWindow.__cw; if (c) c.f = slowF; } catch (e) {}
+    updateSlowBtn();
+  });
+
   function showStage(g) {
     const prev = current;
     current = g;
@@ -808,6 +911,7 @@
     pFrame.removeAttribute("srcdoc"); pFrame.src = "about:blank"; loadedUrl = "";
     loadUI(g, null, "Loading...");
     freeGame(prev, g);
+    updateSlowBtn(); try { acStop("Stopped."); acRefresh(); } catch (e) {}
     stage.classList.remove("hidden");
     wrapEl.classList.add("playing");
     renderGrid(); renderRecent();
@@ -835,11 +939,13 @@
       pStatus.textContent = "loading...";
       loadUI(g, null, "Loading...");
       clearTimeout(loaderTimer); loaderTimer = setTimeout(hideLoader, 25000);
-      if (g.doc) { pFrame.removeAttribute("src"); pFrame.srcdoc = g.doc; }
+      slowF = 1;   // slow mode starts off for each game you open
+      if (g.doc) { pFrame.removeAttribute("src"); pFrame.srcdoc = withSlow(g.doc); }
       else { pFrame.removeAttribute("srcdoc"); pFrame.src = g.url; }
       loadedUrl = g.name;
     }
     freeGame(prev, g);
+    updateSlowBtn(); try { acStop("Stopped."); acRefresh(); } catch (e) {}
     stage.classList.remove("hidden");
     wrapEl.classList.add("playing");
     renderGrid(); renderRecent();
@@ -861,13 +967,98 @@
     hideLoader();
     freeGame(prev, null);
     stage.classList.add("hidden");
+    slowF = 1; updateSlowBtn(); acStop("Stopped."); acStrip.classList.add("hidden"); acBtn.setAttribute("aria-expanded", "false");
     setFull(false);
     wrapEl.classList.remove("playing");
     setHash("");
     renderGrid(); renderRecent();
   }
-  pFrame.addEventListener("load", () => { if (loadedUrl) { pStatus.textContent = ""; hideLoader(); } });
+  pFrame.addEventListener("load", () => {
+    if (loadedUrl) { pStatus.textContent = ""; hideLoader(); }
+    // remember where your mouse is over the game, so the autoclicker clicks there
+    try { const d = pFrame.contentDocument; if (d && d.addEventListener) d.addEventListener("mousemove", e => { acPt.x = e.clientX; acPt.y = e.clientY; acPt.set = true; }, true); } catch (e) {}
+  });
+
+  /* ---------- autoclicker ---------- */
+  const acPt = { x: 0, y: 0, set: false };
+  const acBtn = $("btnAuto"), acStrip = $("acStrip"), acRate = $("acRate"), acGo = $("acGo"), acRead = $("acRead");
+  let acOn = false, acTimer = 0, acLast = 0, acDebt = 0, acCount = 0, acStamp = 0, acShown = 0;
+  const AC_MAX = 100000;
+  const savedRate = Number(load("cw_acrate", 1000)); if (savedRate >= 1 && savedRate <= AC_MAX) acRate.value = Math.round(savedRate);
+  function acRateNow() { const v = Math.floor(Number(acRate.value)); return v >= 1 ? Math.min(v, AC_MAX) : 0; }
+  function acFire(doc, x, y) {
+    let d = doc, cx = x, cy = y, el = d.elementFromPoint(cx, cy) || d.body;
+    while (el && el.tagName === "IFRAME") {          // a game inside another frame: aim inside it
+      let inner = null; try { inner = el.contentDocument; } catch (e) {}
+      if (!inner) break;
+      const r = el.getBoundingClientRect(); d = inner; cx -= r.left; cy -= r.top;
+      el = d.elementFromPoint(cx, cy) || d.body;
+    }
+    return { d, cx, cy, el };
+  }
+  function acDispatch(t, n) {
+    const w = t.d.defaultView; if (!w) return;
+    const P = w.PointerEvent || w.MouseEvent, M = w.MouseEvent;
+    const mk = (C, type, buttons) => new C(type, { bubbles: true, cancelable: true, view: w, clientX: t.cx, clientY: t.cy, screenX: t.cx, screenY: t.cy, button: 0, buttons, pointerId: 1, pointerType: "mouse", isPrimary: true, detail: 1 });
+    for (let i = 0; i < n; i++) {
+      t.el.dispatchEvent(mk(P, "pointerdown", 1)); t.el.dispatchEvent(mk(M, "mousedown", 1));
+      t.el.dispatchEvent(mk(P, "pointerup", 0));   t.el.dispatchEvent(mk(M, "mouseup", 0));
+      t.el.dispatchEvent(mk(M, "click", 0));
+    }
+  }
+  function acStop(msg) {
+    acOn = false; clearInterval(acTimer); acTimer = 0;
+    acGo.textContent = "Start"; acGo.classList.remove("stop"); acBtn.classList.remove("on");
+    acRead.textContent = msg || "Stopped.";
+  }
+  function acTick() {
+    const doc = (() => { try { return pFrame.contentDocument; } catch (e) { return null; } })();
+    if (!doc || !current) { acStop("Stopped."); return; }
+    const now = performance.now(), rate = acRateNow();
+    acDebt += rate * (now - acLast) / 1000; acLast = now;
+    const fb = pFrame.getBoundingClientRect();
+    const x = acPt.set ? acPt.x : Math.round(fb.width / 2), y = acPt.set ? acPt.y : Math.round(fb.height / 2);
+    const t = acFire(doc, x, y);
+    const start = performance.now();
+    let todo = Math.floor(acDebt), done = 0;
+    while (done < todo && performance.now() - start < 10) { const chunk = Math.min(50, todo - done); acDispatch(t, chunk); done += chunk; }
+    acDebt -= done; if (acDebt > rate) acDebt = rate * 0.5;   // computer can't keep up: don't pile up a backlog
+    acCount += done;
+    if (now - acStamp >= 500) { acShown = Math.round(acCount * 1000 / (now - acStamp)); acCount = 0; acStamp = now; acRead.textContent = "Clicking " + acShown.toLocaleString() + " per second" + (acShown < rate * 0.9 ? " (your computer's top speed)" : "") + "."; }
+  }
+  function acStart() {
+    if (!acRateNow()) { acRead.textContent = "Type a number from 1 to " + AC_MAX.toLocaleString() + "."; return; }
+    if (!current || !current.doc) return;
+    save("cw_acrate", acRateNow());
+    acOn = true; acLast = performance.now(); acStamp = acLast; acDebt = 0; acCount = 0;
+    acGo.textContent = "Stop"; acGo.classList.add("stop"); acBtn.classList.add("on");
+    acTimer = setInterval(acTick, 8);
+  }
+  acGo.addEventListener("click", () => acOn ? acStop() : acStart());
+  acRate.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); acOn ? null : acStart(); } e.stopPropagation(); });
+  acRate.addEventListener("input", () => { const v = Number(acRate.value); if (v > AC_MAX) acRate.value = AC_MAX; if (acRateNow()) save("cw_acrate", acRateNow()); });
+  acBtn.addEventListener("click", () => {
+    const open = acStrip.classList.contains("hidden");
+    acStrip.classList.toggle("hidden", !open); acBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) acRate.focus();
+  });
+  function acRefresh() {   // available only for games that run inside this page
+    const can = !!(current && current.doc);
+    acBtn.disabled = !!current && !can;
+    acBtn.title = !current || can ? "Autoclicker" : "The autoclicker is not available for this game";
+    if (!can) { if (acOn) acStop(); acStrip.classList.add("hidden"); }
+  }
   $("btnClose").addEventListener("click", closePlayer);
+  // Refresh: starts the current game again from the beginning
+  $("btnReload").addEventListener("click", () => {
+    const g = current; if (!g || !(g.doc || g.url)) return;
+    pStatus.textContent = "loading...";
+    loadUI(g, null, "Loading...");
+    clearTimeout(loaderTimer); loaderTimer = setTimeout(hideLoader, 25000);
+    if (g.doc) { pFrame.removeAttribute("src"); pFrame.removeAttribute("srcdoc"); pFrame.srcdoc = withSlow(g.doc); }
+    else { pFrame.removeAttribute("srcdoc"); pFrame.removeAttribute("src"); pFrame.src = g.url; }
+    const b = $("btnReload"); b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin");
+  });
   $("homeLink").addEventListener("click", e => {   // the logo = back to the home page
     e.preventDefault();
     if (current) closePlayer();
@@ -1114,6 +1305,17 @@
     recentEl.classList.toggle("hidden", isFiltered() || items.length === 0 || !!current);
   }
 
+  /* ---------- light / dark mode ---------- */
+  const themeBtn = $("themeBtn");
+  function applyTheme(t, remember) {
+    document.documentElement.setAttribute("data-theme", t);
+    themeBtn.title = themeBtn.ariaLabel = t === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    themeBtn.setAttribute("aria-label", themeBtn.title);
+    if (remember) save("cw_theme", t);
+  }
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
+  themeBtn.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
+
   /* ---------- sort button ---------- */
   const SORTS = [["default", "Default"], ["az", "A to Z"], ["za", "Z to A"], ["most", "Most played"]];
   let sortMode = load("cw_sort", "default");
@@ -1146,8 +1348,18 @@
   document.addEventListener("click", e => { if (!sortMenu.contains(e.target)) closeSortMenu(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeSortMenu(); });
 
+  /* In a game on a wide screen the top bar moves into the left column as a small card (see .incard) */
+  const barEl = document.querySelector(".bannerwrap"), barHome = document.createComment("bar");
+  barEl.before(barHome);
+  function barInCard(on) {
+    if (on) { if (barEl.parentNode !== sideL) sideL.prepend(barEl); }
+    else if (barEl.parentNode !== barHome.parentNode) barHome.after(barEl);
+    barEl.classList.toggle("incard", on);
+  }
+
   function renderGrid() {
     const filtered = isFiltered();
+    barInCard(false);   // put the bar back first, so clearing the side column cannot remove it
     sideL.innerHTML = ""; sideR.innerHTML = "";
 
     if (current) {
@@ -1157,6 +1369,7 @@
       const n = wideMQ.matches ? 3 : 0;
       items.slice(0, n).forEach(el => sideL.appendChild(el));
       items.slice(n, 2 * n).forEach(el => sideR.appendChild(el));
+      if (wideMQ.matches) barInCard(true);
       grid.className = "grid filtered";
       grid.innerHTML = "";
       items.slice(2 * n).forEach(el => grid.appendChild(el));
@@ -1268,12 +1481,12 @@
   var gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
   if (!gl) return;
   var vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-  var fs = "precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float k;" +
+  var fs = "precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float k;uniform float dk;" +
     "vec3 pal(float x){vec3 y=vec3(.976,.937,.353),g=vec3(.545,.878,.290),c=vec3(.435,.953,1.);return x<.5?mix(y,g,smoothstep(0.,.5,x)):mix(g,c,smoothstep(.5,1.,x));}" +
     "void main(){vec2 uv=gl_FragCoord.xy/r;vec2 a=vec2(r.x/r.y,1.);vec2 p=uv*a*1.5;vec2 mm=m*a*1.5;" +
     "vec2 d=p-mm;float f=exp(-dot(d,d)*2.2)*k;float an=f*2.5;float c=cos(an),s=sin(an);p=mm+vec2(c*d.x-s*d.y,s*d.x+c*d.y);" +
     "for(float i=1.;i<4.;i++){p.x+=.5/i*sin(i*1.1*p.y+t*.22+i);p.y+=.5/i*cos(i*1.1*p.x-t*.17+i*1.7);}" +
-    "float v=p.x*.55+p.y*.45;float u=uv.x*.35+(1.-uv.y)*.65;float w=.22*sin(p.x*1.5+p.y*1.1+t*.12);vec3 col=pal(clamp(u*1.1-.05+w,0.,1.));col=mix(col,vec3(1.),.06);gl_FragColor=vec4(col,1.);}";
+    "float v=p.x*.55+p.y*.45;float u=uv.x*.35+(1.-uv.y)*.65;float w=.22*sin(p.x*1.5+p.y*1.1+t*.12);vec3 col=pal(clamp(u*1.1-.05+w,0.,1.));col=mix(col,vec3(1.),.06*(1.-dk));col=mix(col,vec3(.04,.07,.10),dk*.74);gl_FragColor=vec4(col,1.);}";
   function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
   var v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs); if (!v || !f) return;
   var pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
@@ -1282,7 +1495,8 @@
   var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
   var loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  var uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uM = gl.getUniformLocation(pr, "m"), uK = gl.getUniformLocation(pr, "k");
+  var uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uM = gl.getUniformLocation(pr, "m"), uK = gl.getUniformLocation(pr, "k"), uD = gl.getUniformLocation(pr, "dk");
+  var dk = document.documentElement.getAttribute("data-theme") === "dark" ? 1 : 0;
   var mx = .5, my = .5, tx = .5, ty = .5, k = 0, W = 0, H = 0;
   function size() {
     var w = Math.max(2, Math.round(innerWidth / 4)), h = Math.max(2, Math.round(innerHeight / 4));
@@ -1294,7 +1508,8 @@
     if (document.hidden || document.body.classList.contains("cwfull")) return;
     if (now - last < 40) return; last = now;
     size();
-    gl.uniform2f(uR, W, H); gl.uniform1f(uT, still ? 3 : (now - t0) / 1000); gl.uniform2f(uM, mx, my); gl.uniform1f(uK, 0);
+    var goal = document.documentElement.getAttribute("data-theme") === "dark" ? 1 : 0; dk += (goal - dk) * .12; if (Math.abs(goal - dk) < .01) dk = goal;
+    gl.uniform2f(uR, W, H); gl.uniform1f(uT, still ? 3 : (now - t0) / 1000); gl.uniform2f(uM, mx, my); gl.uniform1f(uK, 0); gl.uniform1f(uD, dk);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   requestAnimationFrame(frame);

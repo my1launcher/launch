@@ -352,7 +352,100 @@
   #btnAuto.on { background: #ffd23f; color: #1a2a22; }
   #btnAuto:disabled, #btnHold:disabled { opacity: .35; cursor: not-allowed; }
   #btnHold.on { background: #ffd23f; color: #1a2a22; }
-  #btnMacro:disabled { opacity: .35; cursor: not-allowed; }
+  #btnMacro:disabled, #btnCursor:disabled { opacity: .35; cursor: not-allowed; }
+  #btnCursor.on { background: #ffd23f; color: #1a2a22; }
+  .cheatoff { opacity: .35; cursor: not-allowed !important; }
+  #cheatPop { position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.55); padding: 16px; }
+  #cheatPop.hidden { display: none; }
+  #acctPop { position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.55); padding: 16px; }
+  #acctPop.hidden { display: none; }
+  #acctPop .box { background: #fff; color: #1d2b22; border-radius: 18px; padding: 22px; width: 100%; max-width: 340px; box-shadow: 0 12px 40px rgba(0,0,0,.4); text-align: center; }
+  #acctPop .box > b { display: block; font-size: 19px; margin-bottom: 12px; }
+  #acctPop input { display: block; width: 100%; box-sizing: border-box; margin: 0 0 10px; padding: 11px 12px; border-radius: 11px; border: 2px solid #c9d4e2; font: inherit; font-size: 15px; background: #fff; color: #1d2b22; }
+  #acctPop button { border: 0; border-radius: 12px; padding: 10px 18px; font: inherit; font-weight: 700; background: #2b6fd6; color: #fff; cursor: pointer; }
+  #acctPop button.alt, #acctPop button.close { background: #e6ebf2; color: #1d2b22; }
+  #acctPop button.close { margin-top: 12px; }
+  #acctPop .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  #acctPop .tabs button { flex: 1; background: #e6ebf2; color: #1d2b22; }
+  #acctPop .tabs button.on { background: #1d2b22; color: #fff; }
+  #acctPop .small { font-size: 12px; opacity: .75; margin: 0 0 10px; line-height: 1.35; }
+  #acctPop .err { color: #d13030; font-size: 13px; min-height: 1.2em; margin: 0 0 8px; }
+  #acctPop p { margin: 0 0 10px; }
+  #acctPop .hidden { display: none; }
+  #acctBtn.on { color: #ffd23f; }
+  #socialBtn { position: relative; }
+  #miniChat { position: fixed; right: 14px; bottom: 14px; z-index: 1100; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  #miniChat.hidden { display: none; }
+  #miniChat .hidden { display: none !important; }
+  #mToggle { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #2b6fd6; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+  #mToggle .sbadge { top: -3px; right: -3px; }
+  .mpanel { width: 280px; height: 340px; display: flex; flex-direction: column; background: #fff; color: #1d2b22; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+  .mhead { display: flex; gap: 6px; padding: 8px; background: #0d1722; }
+  .mhead select { flex: 1; min-width: 0; border-radius: 8px; border: 0; padding: 6px 8px; font: inherit; font-size: 13px; font-weight: 700; background: #243445; color: #fff; }
+  .mhead button { border: 0; border-radius: 8px; width: 30px; background: #243445; color: #fff; font-size: 18px; cursor: pointer; }
+  .mmsgs { flex: 1; overflow-y: auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+  .mmsgs .bub { font-size: 13px; padding: 6px 10px; }
+  .mmsgs .smuted { margin: auto; text-align: center; }
+  #mForm { display: flex; gap: 5px; padding: 8px; border-top: 1px solid rgba(120,130,150,.25); }
+  #mForm input { flex: 1; min-width: 0; box-sizing: border-box; padding: 8px 10px; border-radius: 9px; border: 2px solid #c9d4e2; font: inherit; font-size: 13px; background: #fff; color: #1d2b22; }
+  #mForm button { border: 0; border-radius: 9px; padding: 0 12px; background: #2b6fd6; color: #fff; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; }
+  html[data-theme="dark"] .mpanel { background: #17212b; color: #e8f0f4; }
+  html[data-theme="dark"] #mForm input { background: #0f1822; color: #e8f0f4; border-color: #2c3d52; }
+  @media (max-width: 640px) { .mpanel { width: min(92vw, 320px); height: 300px; } #miniChat { right: 10px; bottom: 10px; } }
+  .sbadge { position: absolute; top: 4px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 99px; background: #ff3b3b; color: #fff; font: 700 10px/16px system-ui, sans-serif; font-style: normal; text-align: center; }
+  .sbadge.hidden { display: none; }
+  #socialPop { position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.55); padding: 14px; }
+  #socialPop.hidden { display: none; }
+  #socialPop .sbox { background: #fff; color: #1d2b22; border-radius: 18px; width: 100%; max-width: 780px; height: min(640px, 88vh); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  #socialPop .hidden { display: none !important; }
+  #socialPop button { border: 0; border-radius: 10px; padding: 8px 14px; font: inherit; font-weight: 700; font-size: 13px; background: #2b6fd6; color: #fff; cursor: pointer; }
+  #socialPop button.alt { background: #e6ebf2; color: #1d2b22; }
+  #socialPop button:disabled { opacity: .5; cursor: default; }
+  #socialPop input { box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 2px solid #c9d4e2; font: inherit; font-size: 14px; background: #fff; color: #1d2b22; min-width: 0; }
+  .shead { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid rgba(120,130,150,.25); }
+  .shead b { flex: 1; font-size: 17px; }
+  #socialPop .sx { background: transparent; color: inherit; font-size: 24px; line-height: 1; padding: 2px 10px; }
+  #socialPop .sback { background: transparent; color: inherit; font-size: 26px; line-height: 1; padding: 0 8px; }
+  .sguest { padding: 40px 20px; text-align: center; }
+  .sbody { flex: 1; display: flex; min-height: 0; }
+  .slist { width: 270px; flex: none; border-right: 1px solid rgba(120,130,150,.25); overflow-y: auto; padding: 12px; box-sizing: border-box; }
+  .schat { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  #sFind { display: flex; gap: 6px; margin-bottom: 8px; } #sFind input { flex: 1; }
+  .sh { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; opacity: .6; margin: 14px 0 6px; }
+  .srow { display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 10px; font-size: 14px; }
+  .srow.click { cursor: pointer; } .srow.click:hover, .srow.on { background: rgba(43,111,214,.14); }
+  .srow .nm { flex: 1; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+  .srow .dot { background: #ff3b3b; color: #fff; border-radius: 99px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; font-size: 11px; line-height: 18px; text-align: center; font-weight: 800; }
+  .srow button { padding: 5px 10px; font-size: 12px; }
+  .snote, .sempty, .smuted { font-size: 12px; opacity: .65; line-height: 1.4; }
+  .snote { margin-top: 18px; }
+  .sempty { margin: auto; text-align: center; padding: 20px; font-size: 14px; }
+  .sthread { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .sthead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-bottom: 1px solid rgba(120,130,150,.25); }
+  .sthead span { display: flex; gap: 6px; } .sthead button { padding: 5px 10px; font-size: 12px; }
+  .smsgs { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .bub { max-width: 78%; padding: 8px 12px; border-radius: 14px; font-size: 14px; line-height: 1.35; word-wrap: break-word; overflow-wrap: anywhere; }
+  .bub.me { align-self: flex-end; background: #2b6fd6; color: #fff; border-bottom-right-radius: 4px; }
+  .bub.them { align-self: flex-start; background: #e6ebf2; color: #1d2b22; border-bottom-left-radius: 4px; }
+  #sForm { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid rgba(120,130,150,.25); } #sForm input { flex: 1; }
+  html[data-theme="dark"] #socialPop .sbox { background: #17212b; color: #e8f0f4; }
+  html[data-theme="dark"] #socialPop input { background: #0f1822; color: #e8f0f4; border-color: #2c3d52; }
+  html[data-theme="dark"] #socialPop button.alt { background: #243445; color: #e8f0f4; }
+  html[data-theme="dark"] .bub.them { background: #243445; color: #e8f0f4; }
+  @media (min-width: 641px) { #socialPop .sback { display: none !important; } }
+  @media (max-width: 640px) {
+    .slist { width: 100%; border-right: 0; } .schat { display: none; }
+    #socialPop .sbox.chatopen .slist { display: none; } #socialPop .sbox.chatopen .schat { display: flex; }
+  }
+  html[data-theme="dark"] #acctPop .box { background: #17212b; color: #e8f0f4; }
+  html[data-theme="dark"] #acctPop input { background: #0f1822; color: #e8f0f4; border-color: #2c3d52; }
+  html[data-theme="dark"] #acctPop button.alt, html[data-theme="dark"] #acctPop button.close, html[data-theme="dark"] #acctPop .tabs button { background: #243445; color: #e8f0f4; }
+  html[data-theme="dark"] #acctPop .tabs button.on { background: #ffd23f; color: #1a2a22; }
+  #cheatPop .box { background: #fff; color: #1d2b22; border-radius: 18px; padding: 22px 22px 18px; max-width: 360px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  #cheatPop .box b { display: block; font-size: 18px; margin-bottom: 8px; }
+  #cheatPop .box p { margin: 0 0 14px; font-size: 14px; line-height: 1.4; }
+  #cheatPop .box button { border: 0; border-radius: 12px; padding: 9px 22px; font: inherit; font-weight: 700; background: #ff5c5c; color: #fff; cursor: pointer; }
+  html[data-theme="dark"] #cheatPop .box { background: #17212b; color: #e8f0f4; }
   #btnMacro.on { background: #ffd23f; color: #1a2a22; }
   .mcloop { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: inherit; cursor: pointer; }
   .acstrip button.rec { background: #ff5c5c; color: #fff; }
@@ -515,6 +608,8 @@
   <button type="button" class="searchbtn" id="themeBtn" title="Switch to dark mode" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.3" y1="5.3" x2="7" y2="7"/><line x1="17" y1="17" x2="18.7" y2="18.7"/><line x1="5.3" y1="18.7" x2="7" y2="17"/><line x1="17" y1="7" x2="18.7" y2="5.3"/></svg></button>
   <span class="sortwrap"><button type="button" class="searchbtn" id="sortBtn" title="Sort games" aria-label="Sort games" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="4" y1="17" x2="10" y2="17"/></svg></button>
     <div class="sortmenu hidden" id="sortMenu" role="menu"></div></span>
+  <button type="button" class="searchbtn" id="socialBtn" title="Friends and chat" aria-label="Friends and chat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2.8 20.5c1-3.8 3.7-5.8 7.2-5.8 1.4 0 2.6.3 3.7.9"/><path d="M19 13.5v7M15.5 17h7"/></svg><i class="sbadge hidden" id="sBadge"></i></button>
+  <button type="button" class="searchbtn" id="acctBtn" title="Account" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg></button>
 </div>
 <div class="searchpanel hidden" id="searchPanel" role="dialog" aria-label="Search games">
   <input id="searchInput" type="search" placeholder="Search games" autocomplete="off" aria-label="Search games">
@@ -533,6 +628,7 @@
         <button type="button" id="btnAuto" class="icon" title="Autoclicker" aria-label="Autoclicker" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"/></svg></button>
         <button type="button" id="btnHold" class="icon" title="Hold a key" aria-label="Hold a key" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/></svg></button>
         <button type="button" id="btnMacro" class="icon" title="Macro recorder" aria-label="Macro recorder" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>
+        <button type="button" id="btnCursor" class="icon" title="Show cursor" aria-label="Show cursor" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="6"/><path d="M12 2.5v7M6 9.5h12"/></svg></button>
         <button type="button" id="btnLink" class="icon" title="Copy link to this game" aria-label="Copy link to this game"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button>
         <button type="button" id="btnFull" class="icon" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         <button type="button" id="btnClose" class="close icon" title="Close game" aria-label="Close game"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -544,13 +640,23 @@
         <button type="button" id="spReset">Normal</button>
         <span class="acread">Slide from 0.25&times; (slow) up to 5&times; (fast).</span>
       </div>
+      <div class="acstrip hidden" id="cuStrip">
+        <span class="aclabel">Show cursor</span>
+        <button type="button" id="cuGo">Show cursor</button>
+        <span class="acunit">Key to show cursor:</span>
+        <button type="button" class="alt" id="cuKeyBtn">`</button>
+        <span class="acread" id="cuRead">Press your key any time while playing to show your cursor. Press it again to go back.</span>
+      </div>
       <div class="acstrip hidden" id="mcStrip">
         <span class="aclabel">Macro</span>
         <button type="button" id="mcRec">&#9679; Record</button>
         <button type="button" id="mcPlay">Play</button>
         <label class="mcloop"><input type="checkbox" id="mcLoop"> Loop</label>
         <button type="button" class="alt" id="mcClear">Clear</button>
-        <span class="acread" id="mcRead">Click Record, then play in the game. Click Stop, then Play to repeat it.</span>
+        <span class="acunit">Keys:</span>
+        <button type="button" class="alt" id="mcRecKey" title="Key that starts and stops recording"></button>
+        <button type="button" class="alt" id="mcPlayKey" title="Key that plays and stops the macro"></button>
+        <span class="acread" id="mcRead">Click Record (or press its key), then play in the game. Stop, then Play to repeat it.</span>
       </div>
       <div class="acstrip hidden" id="hkStrip">
         <span class="aclabel">Hold a key</span>
@@ -587,6 +693,52 @@
     </div>
     <div class="side right" id="sideR"></div>
   </section>
+
+  <div id="cheatPop" class="hidden" role="alertdialog" aria-modal="true" aria-labelledby="cheatTitle"><div class="box"><b id="cheatTitle">Warning</b><p>Using these cheats will get you banned.</p><button type="button" id="cheatOk">OK</button></div></div>
+  <div id="acctPop" class="hidden" role="dialog" aria-modal="true" aria-labelledby="acctTitle"><div class="box">
+    <b id="acctTitle">Account</b>
+    <div id="acctOut" class="hidden"><p id="acctWho"></p><p class="small" id="acctSync"></p><button type="button" id="acctSyncNow">Sync now</button> <button type="button" class="alt" id="acctLogout">Log out</button></div>
+    <form id="acctIn" autocomplete="on">
+      <div class="tabs"><button type="button" id="acctTabLogin" class="on">Log in</button><button type="button" id="acctTabNew">Create account</button></div>
+      <input id="acctUser" placeholder="Username" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false">
+      <input id="acctPass" type="password" placeholder="Password" autocomplete="current-password" maxlength="72">
+      <p class="small hidden" id="acctNote">Letters, numbers and _ only (3 to 20). Password: at least 6 characters. There is no password reset, so remember it.</p>
+      <p class="err" id="acctErr"></p>
+      <button type="submit" id="acctGo">Log in</button>
+    </form>
+    <button type="button" class="close" id="acctClose">Guest Mode</button>
+  </div></div>
+
+  <div id="socialPop" class="hidden" role="dialog" aria-modal="true" aria-labelledby="sTitle"><div class="sbox">
+    <div class="shead"><button type="button" class="sback hidden" id="sBack" aria-label="Back">&lsaquo;</button><b id="sTitle">Friends and chat</b><button type="button" class="sx" id="sClose" aria-label="Close">&times;</button></div>
+    <div class="sguest hidden" id="sGuest"><p>Log in to find friends and chat with them.</p><button type="button" id="sLogin">Log in or create account</button></div>
+    <div class="sbody" id="sBody">
+      <div class="slist" id="sList">
+        <form id="sFind"><input id="sFindIn" placeholder="Find a person by exact username" maxlength="20" autocapitalize="none" spellcheck="false" autocomplete="off"><button type="submit">Find</button></form>
+        <div id="sFound"></div>
+        <div class="sh" id="sReqH">Requests</div><div id="sReq"></div>
+        <div class="sh">Friends</div><div id="sFriends"></div>
+        <p class="snote">Only people you add can message you. Never share your password or personal details.</p>
+      </div>
+      <div class="schat" id="sChat">
+        <div class="sempty" id="sEmpty">Pick a friend to start chatting.</div>
+        <div class="sthread hidden" id="sThread">
+          <div class="sthead"><b id="sWho"></b><span><button type="button" class="alt" id="sRemove">Remove</button><button type="button" class="alt" id="sBlock">Block</button></span></div>
+          <div class="smsgs" id="sMsgs"></div>
+          <form id="sForm"><input id="sMsgIn" maxlength="500" placeholder="Type a message..." autocomplete="off"><button type="submit">Send</button></form>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <div id="miniChat" class="hidden">
+    <div class="mpanel hidden" id="mPanel">
+      <div class="mhead"><select id="mFriend" aria-label="Who to chat with"></select><button type="button" id="mMin" aria-label="Minimise">&minus;</button></div>
+      <div class="mmsgs" id="mMsgs"></div>
+      <form id="mForm"><input id="mIn" maxlength="500" placeholder="Message..." autocomplete="off"><button type="submit">Send</button></form>
+    </div>
+    <button type="button" id="mToggle" title="Chat with friends" aria-label="Chat with friends"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3.5 20.5l1.5-4.7A8 8 0 1 1 21 12z"/></svg><i class="sbadge hidden" id="mBadge"></i></button>
+  </div>
 
   <nav class="catbar hidden" id="catBar" aria-label="Game categories"></nav>
 
@@ -1390,7 +1542,7 @@
     hideLoader();
     freeGame(prev, null);
     stage.classList.add("hidden");
-    applySpeed(1); spStrip.classList.add("hidden"); hkStop(); hkStrip.classList.add("hidden"); mcStopRec(); mcStopPlay(); mcStrip.classList.add("hidden"); acStop("Stopped."); acStrip.classList.add("hidden"); acBtn.setAttribute("aria-expanded", "false");
+    applySpeed(1); spStrip.classList.add("hidden"); hkStop(); hkStrip.classList.add("hidden"); mcStopRec(); mcStopPlay(); mcStrip.classList.add("hidden"); cuStrip.classList.add("hidden"); document.querySelectorAll(".cheatoff").forEach(b => b.classList.remove("cheatoff")); try { miniSync(); } catch (e) {} acStop("Stopped."); acStrip.classList.add("hidden"); acBtn.setAttribute("aria-expanded", "false");
     setFull(false);
     wrapEl.classList.remove("playing");
     setHash("");
@@ -1400,6 +1552,8 @@
     if (loadedUrl) { pStatus.textContent = ""; hideLoader(); }
     // remember where your mouse is over the game, so the autoclicker clicks there
     try { const d = pFrame.contentDocument; if (d && d.addEventListener) {
+      d.addEventListener("keydown", e => { try { cuKeyHandler(e); } catch (er) {} }, true);
+      d.addEventListener("keyup", e => { try { cuKeyHandler(e); } catch (er) {} }, true);
       d.addEventListener("mousedown", e => { if (e.isTrusted) { acPt.x = e.clientX; acPt.y = e.clientY; acPt.set = true; } }, true);
       d.addEventListener("mousemove", e => {
         if (!e.isTrusted) return;
@@ -1500,6 +1654,339 @@
   acKeyBtn.addEventListener("click", () => { if (acOn) acStop(); chooseKey(acKeyBtn, k => { acKey = k; save("cw_ackey", k); acKeyBtn.textContent = keyName(k); }); });
   syncAcMode();
 
+  /* ---------- force show your cursor (a key that frees a hidden or locked mouse) ---------- */
+  const cuStrip = $("cuStrip"), cuBtn = $("btnCursor"), cuGo = $("cuGo"), cuKeyBtn = $("cuKeyBtn"), cuRead = $("cuRead");
+  let cuKey = load("cw_cukey", null) || { key: "`", code: "Backquote", keyCode: 192 }, cuOn = false;
+  cuKeyBtn.textContent = cuKey.key === " " ? "Space" : cuKey.key.length === 1 ? cuKey.key.toUpperCase() : cuKey.key;
+  function cuApply(on) {
+    cuOn = on;
+    cuGo.textContent = on ? "Hide cursor again" : "Show cursor"; cuGo.classList.toggle("stop", on); cuBtn.classList.toggle("on", on);
+    const doc = hkDoc(); if (!doc) return;
+    try {
+      const w = doc.defaultView;
+      let st = doc.getElementById("cw-force-cursor");
+      if (on && !st) { st = doc.createElement("style"); st.id = "cw-force-cursor"; st.textContent = "*, *::before, *::after, canvas { cursor: default !important; }"; (doc.head || doc.documentElement).appendChild(st); }
+      if (!on && st) st.remove();
+      const E = w.Element.prototype;
+      if (!E.__cwRPL) E.__cwRPL = E.requestPointerLock;
+      E.requestPointerLock = on ? function () { return Promise.resolve(); } : E.__cwRPL;   // stop the game grabbing the mouse again
+      if (on) { try { doc.exitPointerLock(); } catch (e) {} try { document.exitPointerLock(); } catch (e) {} }
+    } catch (e) {}
+    cuRead.textContent = on ? "Cursor is showing. Press " + cuKeyBtn.textContent + " again to let the game hide it." : "Press your key any time while playing to show your cursor. Press it again to go back.";
+  }
+  const kshort = k => k.key === " " ? "Space" : k.key.length === 1 ? k.key.toUpperCase() : k.key;
+  let mcKeys = Object.assign({ rec: { key: "[", code: "BracketLeft", keyCode: 219 }, play: { key: "]", code: "BracketRight", keyCode: 221 } }, load("cw_mckeys", {}) || {});
+  const swallowed = new Set();   // keys whose press we handled, so the game never sees them (or records them)
+  function cuKeyHandler(e) {
+    if (e.type === "keyup") { if (swallowed.has(e.code)) { swallowed.delete(e.code); e.preventDefault(); e.stopImmediatePropagation(); } return; }
+    if (!current || !current.doc || isEagler(current) || e.code === undefined || cuKeyBtn.classList.contains("listening") || $("mcRecKey").classList.contains("listening") || $("mcPlayKey").classList.contains("listening")) return;
+    const which = e.code === cuKey.code ? "cu" : e.code === mcKeys.rec.code ? "rec" : e.code === mcKeys.play.code ? "play" : "";
+    if (!which) return;
+    const t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && t.ownerDocument === document) return;
+    e.preventDefault(); e.stopImmediatePropagation(); swallowed.add(e.code);
+    if (e.repeat) return;
+    if (which === "cu") cuApply(!cuOn);
+    else if (which === "rec") { mcStrip.classList.remove("hidden"); mcRecording ? mcStopRec() : mcStartRec(); }
+    else { mcStrip.classList.remove("hidden"); mcPlaying ? mcStopPlay() : mcStartPlay(); }
+  }
+  window.addEventListener("keydown", cuKeyHandler, true); window.addEventListener("keyup", cuKeyHandler, true);
+  cuGo.addEventListener("click", () => cuApply(!cuOn));
+  cuKeyBtn.addEventListener("click", () => chooseKey(cuKeyBtn, k => { cuKey = k; save("cw_cukey", k); cuKeyBtn.textContent = k.key === " " ? "Space" : k.key.length === 1 ? k.key.toUpperCase() : k.key; }));
+  cuBtn.addEventListener("click", () => { const open = cuStrip.classList.contains("hidden"); cuStrip.classList.toggle("hidden", !open); cuBtn.setAttribute("aria-expanded", open ? "true" : "false"); });
+
+  /* ---------- accounts: log in on any device and get your favourites, play time and settings back ---------- */
+  const CW_CLOUD = { url: "https://ckfyykeipwkewfnvqska.supabase.co", key: "sb_publishable_xluKYCk_tdIvoZy8MhZ6KA_Bh8A5Z-z" };   // filled in once the free online database is set up
+  const SYNC_KEYS = ["cw_favs", "cw_recent", "cw_secs", "cw_sort", "cw_theme", "cw_acrate", "cw_acmode", "cw_ackey", "cw_hkkey", "cw_cukey", "cw_mckeys", "cw_mcloop"];
+  const cloudReady = !!(CW_CLOUD.url && CW_CLOUD.key);
+  const acctBtn = $("acctBtn"), acctPop = $("acctPop");
+  let sess = load("cw_session", null), acctMode = "login", lastPushed = "", syncing = false;
+  const fakeMail = u => u.toLowerCase() + "@chatworld-launcher.com";
+  function collect() { const o = {}; SYNC_KEYS.forEach(k => { try { const v = localStorage.getItem(k); if (v != null) o[k] = v; } catch (e) {} }); return o; }
+  async function cloud(path, opt) {
+    opt = opt || {};
+    const h = Object.assign({ apikey: CW_CLOUD.key, "Content-Type": "application/json" }, opt.headers || {});
+    if (opt.token) h.Authorization = "Bearer " + opt.token;   // the publishable key goes in "apikey" only
+    const r = await fetch(CW_CLOUD.url.replace(/\/$/, "") + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, keepalive: !!opt.keepalive });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!r.ok) { const m = (j && (j.msg || j.error_description || j.message || j.error)) || ("error " + r.status); const er = new Error(m); er.status = r.status; er.body = j; throw er; }
+    return j;
+  }
+  function setSession(j, username) {
+    sess = { access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 - 60000, uid: (j.user && j.user.id) || (sess && sess.uid), user: username || (sess && sess.user) };
+    save("cw_session", sess);
+  }
+  async function token() {
+    if (!sess) return null;
+    if (Date.now() < sess.exp) return sess.access;
+    try { const j = await cloud("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: sess.refresh } }); setSession(j); return sess.access; }
+    catch (e) { if (e.status && e.status < 500) { sess = null; save("cw_session", null); acctUI(); } throw e; }
+  }
+  function mergeRemote(remote) {
+    let changed = false; const set = (k, v) => { if (localStorage.getItem(k) !== v) { try { localStorage.setItem(k, v); changed = true; } catch (e) {} } };
+    const J = t => { try { return JSON.parse(t); } catch (e) { return null; } };
+    Object.keys(remote || {}).forEach(k => {
+      if (!SYNC_KEYS.includes(k) || typeof remote[k] !== "string") return;
+      const loc = localStorage.getItem(k);
+      if (loc == null) { set(k, remote[k]); return; }
+      if (k === "cw_favs" || k === "cw_recent") {
+        const a = J(loc) || [], b = J(remote[k]) || [];
+        const out = k === "cw_favs" ? [...new Set([...a, ...b])] : [...new Set([...a, ...b])].slice(0, 24);
+        set(k, JSON.stringify(out));
+      } else if (k === "cw_secs") {
+        const a = J(loc) || {}, b = J(remote[k]) || {}, out = Object.assign({}, b);
+        Object.keys(a).forEach(n => { out[n] = Math.max(a[n] || 0, b[n] || 0); });
+        set(k, JSON.stringify(out));
+      } else set(k, remote[k]);
+    });
+    return changed;
+  }
+  async function pull() {
+    const t = await token(); if (!t) return false;
+    const rows = await cloud("/rest/v1/profiles?id=eq." + sess.uid + "&select=data", { token: t });
+    return rows && rows[0] ? mergeRemote(rows[0].data) : false;
+  }
+  async function push(keepalive) {
+    if (!sess || !cloudReady) return;
+    const data = collect(), str = JSON.stringify(data); if (str === lastPushed) return;
+    const t = keepalive ? (Date.now() < sess.exp ? sess.access : null) : await token(); if (!t) return;
+    await cloud("/rest/v1/profiles?on_conflict=id", { method: "POST", token: t, keepalive, headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: { id: sess.uid, username: sess.user, data, updated_at: new Date().toISOString() } });
+    lastPushed = str; save("cw_synced", Date.now());
+  }
+  async function syncNow() {
+    if (!sess || !cloudReady || syncing) return; syncing = true;
+    try {
+      // flush this tab's in-memory play time first
+      try { save("cw_secs", plays); } catch (e) {}
+      const changed = await pull();
+      if (changed) { location.reload(); return; }
+      await push(false);
+    } finally { syncing = false; acctUI(); }
+  }
+  function acctUI() {
+    acctBtn.classList.toggle("on", !!sess); acctBtn.title = sess ? "Signed in as " + sess.user : "Account";
+    $("acctClose").textContent = sess ? "Close" : "Guest Mode";
+    $("acctOut").classList.toggle("hidden", !sess); $("acctIn").classList.toggle("hidden", !!sess);
+    if (sess) { $("acctWho").innerHTML = "Signed in as <b></b>"; $("acctWho").querySelector("b").textContent = sess.user; const t = load("cw_synced", 0); $("acctSync").textContent = t ? "Last synced " + new Date(t).toLocaleTimeString() + ". Your favourites, play time and settings follow you to any device." : "Not synced yet."; }
+    const isNew = acctMode === "new";
+    $("acctTabLogin").classList.toggle("on", !isNew); $("acctTabNew").classList.toggle("on", isNew);
+    $("acctNote").classList.toggle("hidden", !isNew); $("acctGo").textContent = isNew ? "Create account" : "Log in";
+    $("acctPass").setAttribute("autocomplete", isNew ? "new-password" : "current-password");
+  }
+  function openAcct() {
+    $("acctErr").textContent = cloudReady ? "" : "Accounts are not turned on yet for this site.";
+    $("acctGo").disabled = !cloudReady; acctUI(); acctPop.classList.remove("hidden");
+  }
+  acctBtn.addEventListener("click", openAcct);
+  $("acctClose").addEventListener("click", () => acctPop.classList.add("hidden"));
+  acctPop.addEventListener("click", e => { if (e.target === acctPop) acctPop.classList.add("hidden"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") acctPop.classList.add("hidden"); });
+  $("acctTabLogin").addEventListener("click", () => { acctMode = "login"; $("acctErr").textContent = ""; acctUI(); });
+  $("acctTabNew").addEventListener("click", () => { acctMode = "new"; $("acctErr").textContent = ""; acctUI(); });
+  $("acctIn").addEventListener("submit", async e => {
+    e.preventDefault();
+    const u = $("acctUser").value.trim(), p = $("acctPass").value, err = $("acctErr"), go = $("acctGo");
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(u)) { err.textContent = "Username: 3 to 20 letters, numbers or _."; return; }
+    if (p.length < 6) { err.textContent = "Password must be at least 6 characters."; return; }
+    err.textContent = ""; go.disabled = true; go.textContent = "Please wait...";
+    try {
+      let j;
+      if (acctMode === "new") {
+        j = await cloud("/auth/v1/signup", { method: "POST", body: { email: fakeMail(u), password: p, data: { username: u.toLowerCase() } } });
+        if (!j.access_token) throw new Error("Email confirmation is still turned on in the database settings.");
+      } else j = await cloud("/auth/v1/token?grant_type=password", { method: "POST", body: { email: fakeMail(u), password: p } });
+      setSession(j, u.toLowerCase()); $("acctPass").value = ""; lastPushed = "";
+      await syncNow();
+      acctUI();
+    } catch (er) {
+      const m = String(er.message || "");
+      err.textContent = /already registered|already been registered|exists/i.test(m) ? "That username is taken." : /invalid login|invalid credentials/i.test(m) ? "Wrong username or password." : /rate|too many/i.test(m) ? "Too many tries. Wait a minute and try again." : m.indexOf("Failed to fetch") >= 0 ? "Can't reach the account server. Check your internet." : m;
+    } finally { go.disabled = !cloudReady; acctUI(); }
+  });
+  $("acctSyncNow").addEventListener("click", async () => { $("acctSync").textContent = "Syncing..."; try { await syncNow(); } catch (e) { $("acctSync").textContent = "Couldn't sync. Try again."; } });
+  $("acctLogout").addEventListener("click", async () => {
+    try { await push(false); } catch (e) {}
+    sess = null; save("cw_session", null); save("cw_synced", 0);
+    SYNC_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });   // the next person on this device starts fresh
+    location.reload();
+  });
+  if (cloudReady && sess) {
+    setTimeout(() => { syncNow().catch(() => {}); }, 800);
+    setInterval(() => { push(false).catch(() => {}); }, 20000);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) push(true).catch(() => {}); });
+    window.addEventListener("pagehide", () => { try { save("cw_secs", plays); } catch (e) {} push(true).catch(() => {}); });
+  }
+  acctUI();
+
+  /* ---------- social: find people, friend requests and chat (needs an account) ---------- */
+  const socialPop = $("socialPop"), sBadge = $("sBadge");
+  let sFriends = [], sOpen = null, sLast = 0, sUnread = {}, sTimer = 0, sBusy = false, sLastSend = 0;
+  const sRead = load("cw_chatread", {});   // per friend: the last message you've read (kept on this device)
+  const socApi = async (path, opt) => { opt = opt || {}; opt.token = await token(); if (!opt.token) throw new Error("Please log in again."); return cloud(path, opt); };
+  const socEl = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const socBtn = (txt, fn, cls) => { const b = socEl("button", cls || "", txt); b.type = "button"; b.addEventListener("click", async e => { e.stopPropagation(); b.disabled = true; try { await fn(); } catch (er) { alert(er.message || "Something went wrong."); } b.disabled = false; }); return b; };
+  function updateBadge() {
+    const req = sFriends.filter(f => f.status === "pending" && f.incoming).length, un = Object.values(sUnread).reduce((a, b) => a + b, 0), n = req + un;
+    sBadge.textContent = n > 99 ? "99+" : n; sBadge.classList.toggle("hidden", !n);
+  }
+  async function loadFriends() {
+    if (!sess || !cloudReady) return;
+    sFriends = (await socApi("/rest/v1/rpc/cw_friends", { method: "POST", body: {} })) || [];
+    updateBadge(); if (!socialPop.classList.contains("hidden")) renderSocial(); try { miniSync(); } catch (e) {}
+  }
+  async function loadUnread() {
+    if (!sess || !cloudReady) return;
+    const ids = sFriends.filter(f => f.status === "accepted"); if (!ids.length) { sUnread = {}; updateBadge(); return; }
+    const min = Math.min.apply(null, ids.map(f => sRead[f.other_id] || 0));
+    const rows = await socApi("/rest/v1/messages?recipient=eq." + sess.uid + "&id=gt." + min + "&select=id,sender&order=id.desc&limit=300") || [];
+    const u = {}; rows.forEach(m => { if (m.id > (sRead[m.sender] || 0)) u[m.sender] = (u[m.sender] || 0) + 1; });
+    if (sOpen) delete u[sOpen.other_id];
+    if (typeof mUserOpen !== "undefined" && mUserOpen && !mini.classList.contains("hidden") && mFriend) delete u[mFriend];
+    sUnread = u; updateBadge(); if (!socialPop.classList.contains("hidden")) renderSocial(); try { miniSync(); } catch (e) {}
+  }
+  function renderSocial() {
+    $("sGuest").classList.toggle("hidden", !!sess); $("sBody").classList.toggle("hidden", !sess); if (!sess) return;
+    const reqBox = $("sReq"), frBox = $("sFriends"); reqBox.innerHTML = ""; frBox.innerHTML = "";
+    const inc = sFriends.filter(f => f.status === "pending" && f.incoming), out = sFriends.filter(f => f.status === "pending" && !f.incoming), fr = sFriends.filter(f => f.status === "accepted");
+    $("sReqH").classList.toggle("hidden", !inc.length && !out.length);
+    inc.forEach(f => { const r = socEl("div", "srow"); r.append(socEl("span", "nm", f.other_name || "unknown"), socBtn("Accept", async () => { await socApi("/rest/v1/friendships?id=eq." + f.fid, { method: "PATCH", body: { status: "accepted" }, headers: { Prefer: "return=minimal" } }); await loadFriends(); }), socBtn("No", async () => { await socApi("/rest/v1/friendships?id=eq." + f.fid, { method: "DELETE" }); await loadFriends(); }, "alt")); reqBox.append(r); });
+    out.forEach(f => { const r = socEl("div", "srow"); r.append(socEl("span", "nm", f.other_name || "unknown"), socEl("span", "smuted", "Pending"), socBtn("Cancel", async () => { await socApi("/rest/v1/friendships?id=eq." + f.fid, { method: "DELETE" }); await loadFriends(); }, "alt")); reqBox.append(r); });
+    if (!fr.length) frBox.append(socEl("p", "smuted", "No friends yet. Find someone by their exact username above."));
+    fr.sort((a, b) => (a.other_name || "").localeCompare(b.other_name || "")).forEach(f => {
+      const r = socEl("div", "srow click" + (sOpen && sOpen.fid === f.fid ? " on" : "")); r.append(socEl("span", "nm", f.other_name || "unknown"));
+      if (sUnread[f.other_id]) r.append(socEl("span", "dot", sUnread[f.other_id]));
+      r.addEventListener("click", () => openChat(f)); frBox.append(r);
+    });
+  }
+  function addBubbles(rows) {
+    const box = $("sMsgs"), near = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+    rows.forEach(m => { const b = socEl("div", "bub " + (m.sender === sess.uid ? "me" : "them"), m.body); box.append(b); sLast = Math.max(sLast, m.id); });
+    if (rows.length && near) box.scrollTop = box.scrollHeight;
+  }
+  async function openChat(f) {
+    sOpen = f; sLast = 0; $("sMsgs").innerHTML = ""; delete sUnread[f.other_id];
+    $("sEmpty").classList.add("hidden"); $("sThread").classList.remove("hidden"); $("sWho").textContent = f.other_name || "unknown";
+    document.querySelector("#socialPop .sbox").classList.add("chatopen"); $("sBack").classList.remove("hidden");
+    renderSocial();
+    const me = sess.uid, o = f.other_id;
+    const rows = await socApi("/rest/v1/messages?or=(and(sender.eq." + me + ",recipient.eq." + o + "),and(sender.eq." + o + ",recipient.eq." + me + "))&select=id,sender,body&order=id.desc&limit=60") || [];
+    if (sOpen !== f) return; addBubbles(rows.reverse()); $("sMsgs").scrollTop = $("sMsgs").scrollHeight; markRead(); updateBadge();
+  }
+  function markRead() { if (sOpen && sLast) { sRead[sOpen.other_id] = sLast; save("cw_chatread", sRead); } }
+  async function pollThread() {
+    if (!sOpen || !sess || document.hidden || socialPop.classList.contains("hidden")) return;
+    const me = sess.uid, o = sOpen.other_id, f = sOpen;
+    const rows = await socApi("/rest/v1/messages?or=(and(sender.eq." + me + ",recipient.eq." + o + "),and(sender.eq." + o + ",recipient.eq." + me + "))&id=gt." + sLast + "&select=id,sender,body&order=id.asc&limit=100") || [];
+    if (sOpen === f && rows.length) { addBubbles(rows); markRead(); }
+  }
+  async function openSocial() {
+    socialPop.classList.remove("hidden"); renderSocial();
+    if (sess && cloudReady) { try { await loadFriends(); await loadUnread(); } catch (e) {} }
+  }
+  function closeSocial() { socialPop.classList.add("hidden"); }
+  const socialBtn_ = $("socialBtn");
+  socialBtn_.addEventListener("click", () => { if (!cloudReady) { openAcct(); return; } openSocial(); });
+  $("sClose").addEventListener("click", closeSocial);
+  socialPop.addEventListener("click", e => { if (e.target === socialPop) closeSocial(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSocial(); });
+  $("sLogin").addEventListener("click", () => { closeSocial(); openAcct(); });
+  $("sBack").addEventListener("click", () => { sOpen = null; $("sThread").classList.add("hidden"); $("sEmpty").classList.remove("hidden"); document.querySelector("#socialPop .sbox").classList.remove("chatopen"); $("sBack").classList.add("hidden"); renderSocial(); });
+  $("sFind").addEventListener("submit", async e => {
+    e.preventDefault(); const q = $("sFindIn").value.trim().toLowerCase(), box = $("sFound"); box.innerHTML = ""; if (!q) return;
+    try {
+      const r = await socApi("/rest/v1/rpc/cw_find", { method: "POST", body: { q } });
+      if (!r || !r.length) { box.append(socEl("p", "smuted", "No one found with that exact username. They need to have logged in at least once.")); return; }
+      const u = r[0], ex = sFriends.find(f => f.other_id === u.id), row = socEl("div", "srow"); row.append(socEl("span", "nm", u.username));
+      if (ex && ex.status === "accepted") row.append(socEl("span", "smuted", "Already friends"));
+      else if (ex && ex.incoming) row.append(socBtn("Accept request", async () => { await socApi("/rest/v1/friendships?id=eq." + ex.fid, { method: "PATCH", body: { status: "accepted" }, headers: { Prefer: "return=minimal" } }); box.innerHTML = ""; await loadFriends(); }));
+      else if (ex) row.append(socEl("span", "smuted", "Request sent"));
+      else row.append(socBtn("Add friend", async () => {
+        try { await socApi("/rest/v1/friendships", { method: "POST", body: { requester: sess.uid, addressee: u.id, status: "pending" }, headers: { Prefer: "return=minimal" } }); }
+        catch (er) { if (er.status !== 409) throw er; }
+        box.innerHTML = ""; box.append(socEl("p", "smuted", "Request sent to " + u.username + ".")); await loadFriends();
+      }));
+      box.append(row);
+    } catch (er) { box.append(socEl("p", "smuted", "Couldn't search: " + (er.message || "try again"))); }
+  });
+  $("sForm").addEventListener("submit", async e => {
+    e.preventDefault(); const inp = $("sMsgIn"), body = inp.value.trim(); if (!body || !sOpen || Date.now() - sLastSend < 700) return;
+    sLastSend = Date.now(); inp.value = "";
+    try { await socApi("/rest/v1/messages", { method: "POST", body: { sender: sess.uid, recipient: sOpen.other_id, body: body.slice(0, 500) }, headers: { Prefer: "return=minimal" } }); await pollThread(); }
+    catch (er) { inp.value = body; alert("Couldn't send. You might not be friends any more."); }
+  });
+  $("sRemove").addEventListener("click", async () => { if (!sOpen || !confirm("Remove " + sOpen.other_name + " from your friends?")) return; try { await socApi("/rest/v1/friendships?id=eq." + sOpen.fid, { method: "DELETE" }); $("sBack").click(); await loadFriends(); } catch (er) { alert(er.message); } });
+  $("sBlock").addEventListener("click", async () => {
+    if (!sOpen || !confirm("Block " + sOpen.other_name + "? They won't be able to message you.")) return;
+    try { await socApi("/rest/v1/friendships?id=eq." + sOpen.fid, sOpen.incoming ? { method: "PATCH", body: { status: "blocked" }, headers: { Prefer: "return=minimal" } } : { method: "DELETE" }); $("sBack").click(); await loadFriends(); } catch (er) { alert(er.message); }
+  });
+  if (cloudReady && sess) {
+    setTimeout(() => { loadFriends().then(loadUnread).catch(() => {}); }, 1500);
+    setInterval(() => { if (!document.hidden) loadFriends().then(loadUnread).catch(() => {}); }, 15000);
+    setInterval(() => { pollThread().catch(() => {}); }, 3000);
+  }
+
+  /* ---------- little chat box on the right while you play ---------- */
+  const mini = $("miniChat"), mPanel = $("mPanel"), mSel = $("mFriend"), mMsgs = $("mMsgs"), mBadge = $("mBadge");
+  let mFriend = null, mLast = 0, mUserOpen = load("cw_minichat", false);
+  const mFriends = () => sFriends.filter(f => f.status === "accepted");
+  function miniSync() {
+    const show = !!(sess && cloudReady && current && mFriends().length);
+    mini.classList.toggle("hidden", !show);
+    if (!show) { mPanel.classList.add("hidden"); return; }
+    const list = mFriends().sort((a, b) => (a.other_name || "").localeCompare(b.other_name || ""));
+    const keep = mFriend && list.find(f => f.other_id === mFriend) ? mFriend : list[0].other_id;
+    if (mSel.options.length !== list.length || keep !== mFriend || list.some((f, i) => mSel.options[i] && mSel.options[i].value !== f.other_id)) {
+      mSel.innerHTML = ""; list.forEach(f => { const o = document.createElement("option"); o.value = f.other_id; o.textContent = f.other_name || "unknown"; mSel.append(o); });
+    }
+    mSel.value = keep; if (mFriend !== keep) { mFriend = keep; mLast = 0; mMsgs.innerHTML = ""; }
+    mPanel.classList.toggle("hidden", !mUserOpen);
+    const n = Object.values(sUnread).reduce((a, b) => a + b, 0); mBadge.textContent = n > 99 ? "99+" : n; mBadge.classList.toggle("hidden", !n || mUserOpen);
+    if (mUserOpen) mLoad();
+  }
+  function mAdd(rows) {
+    const near = mMsgs.scrollHeight - mMsgs.scrollTop - mMsgs.clientHeight < 60;
+    rows.forEach(m => { mMsgs.append(socEl("div", "bub " + (m.sender === sess.uid ? "me" : "them"), m.body)); mLast = Math.max(mLast, m.id); });
+    if (rows.length && near) mMsgs.scrollTop = mMsgs.scrollHeight;
+    if (mFriend && mLast) { sRead[mFriend] = Math.max(sRead[mFriend] || 0, mLast); save("cw_chatread", sRead); delete sUnread[mFriend]; updateBadge(); }
+  }
+  async function mLoad() {
+    if (!mFriend || !sess || document.hidden || mini.classList.contains("hidden") || mPanel.classList.contains("hidden")) return;
+    const me = sess.uid, o = mFriend, first = !mLast, pair = "or=(and(sender.eq." + me + ",recipient.eq." + o + "),and(sender.eq." + o + ",recipient.eq." + me + "))";
+    const rows = await socApi("/rest/v1/messages?" + pair + (first ? "&order=id.desc&limit=30" : "&id=gt." + mLast + "&order=id.asc&limit=100") + "&select=id,sender,body") || [];
+    if (o !== mFriend) return;
+    if (first) { rows.reverse(); if (!rows.length) mMsgs.append(socEl("p", "smuted", "No messages yet. Say hi!")); else mMsgs.innerHTML = ""; }
+    mAdd(rows); if (first) mMsgs.scrollTop = mMsgs.scrollHeight;
+  }
+  $("mToggle").addEventListener("click", () => { mUserOpen = !mUserOpen; save("cw_minichat", mUserOpen); miniSync(); if (mUserOpen) setTimeout(() => $("mIn").focus(), 50); });
+  $("mMin").addEventListener("click", () => { mUserOpen = false; save("cw_minichat", false); miniSync(); });
+  mSel.addEventListener("change", () => { mFriend = mSel.value; mLast = 0; mMsgs.innerHTML = ""; mLoad().catch(() => {}); });
+  // typing in the chat box must not trigger game or launcher shortcuts
+  ["keydown", "keyup", "keypress"].forEach(t => mini.addEventListener(t, e => e.stopPropagation()));
+  $("mForm").addEventListener("submit", async e => {
+    e.preventDefault(); const inp = $("mIn"), body = inp.value.trim(); if (!body || !mFriend || Date.now() - sLastSend < 700) return;
+    sLastSend = Date.now(); inp.value = "";
+    try { await socApi("/rest/v1/messages", { method: "POST", body: { sender: sess.uid, recipient: mFriend, body: body.slice(0, 500) }, headers: { Prefer: "return=minimal" } }); await mLoad(); }
+    catch (er) { inp.value = body; alert("Couldn't send. You might not be friends any more."); }
+  });
+  if (cloudReady && sess) setInterval(() => { mLoad().catch(() => {}); }, 3000);
+
+  /* ---------- Eaglercraft: speed, macros and cursor tricks are cheats there and can get you banned ---------- */
+  const isEagler = g => !!g && /^Eaglercraft/i.test(g.name);
+  const cheatBtns = ["btnSlow", "btnMacro", "btnCursor"].map(id => $(id));
+  function applyCheatLock() {
+    const eg = isEagler(current);
+    cheatBtns.forEach(b => { b.classList.toggle("cheatoff", eg); if (eg) b.title = "Not allowed in Eaglercraft: using this can get you banned"; });
+    if (eg) { [spStrip, mcStrip, cuStrip].forEach(x => x.classList.add("hidden")); }
+  }
+  const cheatPop = $("cheatPop");
+  const showCheatPop = () => { cheatPop.classList.remove("hidden"); $("cheatOk").focus(); };
+  $("cheatOk").addEventListener("click", () => cheatPop.classList.add("hidden"));
+  cheatPop.addEventListener("click", e => { if (e.target === cheatPop) cheatPop.classList.add("hidden"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") cheatPop.classList.add("hidden"); });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("#btnSlow, #btnMacro, #btnCursor");
+    if (b && isEagler(current)) { e.preventDefault(); e.stopPropagation(); showCheatPop(); }
+  }, true);
+
   /* ---------- macro recorder: record your clicks and keys in a game, then play them back ---------- */
   const mcStrip = $("mcStrip"), mcBtn = $("btnMacro"), mcRec = $("mcRec"), mcPlay = $("mcPlay"), mcLoop = $("mcLoop"), mcClear = $("mcClear"), mcRead = $("mcRead");
   const MC_MAX = 20000;
@@ -1593,6 +2080,11 @@
   mcPlay.addEventListener("click", () => mcPlaying ? mcStopPlay() : mcStartPlay());
   mcClear.addEventListener("click", () => { mcEv = []; mcSave(); mcRead.textContent = "Recording deleted."; mcUI(); });
   mcBtn.addEventListener("click", () => { const open = mcStrip.classList.contains("hidden"); mcStrip.classList.toggle("hidden", !open); mcBtn.setAttribute("aria-expanded", open ? "true" : "false"); });
+  const mcRecKey = $("mcRecKey"), mcPlayKey = $("mcPlayKey");
+  const mcKeyLabels = () => { mcRecKey.textContent = "Record: " + kshort(mcKeys.rec); mcPlayKey.textContent = "Play: " + kshort(mcKeys.play); };
+  mcKeyLabels();
+  mcRecKey.addEventListener("click", () => chooseKey(mcRecKey, k => { mcKeys.rec = k; save("cw_mckeys", mcKeys); mcKeyLabels(); }));
+  mcPlayKey.addEventListener("click", () => chooseKey(mcPlayKey, k => { mcKeys.play = k; save("cw_mckeys", mcKeys); mcKeyLabels(); }));
   mcLoop.checked = !!load("cw_mcloop", false); mcLoop.addEventListener("change", () => save("cw_mcloop", mcLoop.checked));
 
   /* choose exactly where the autoclicker clicks */
@@ -1657,6 +2149,9 @@
     hkStop(); try { pickLay.classList.add("hidden"); acPt.set = false; } catch (e) {} if (!can) hkStrip.classList.add("hidden");
     mcBtn.disabled = !!current && !can; mcBtn.title = !current || can ? "Macro recorder" : "Macros are not available for this game";
     mcStopRec(); mcStopPlay(); if (!can) mcStrip.classList.add("hidden"); if (current) mcLoad();
+    cuBtn.disabled = !!current && !can; cuBtn.title = !current || can ? "Show cursor" : "Not available for this game";
+    applyCheatLock(); try { miniSync(); } catch (e) {}
+    cuOn = false; cuGo.textContent = "Show cursor"; cuGo.classList.remove("stop"); cuBtn.classList.remove("on"); if (!can) cuStrip.classList.add("hidden");
     if (!can) { if (acOn) acStop(); acStrip.classList.add("hidden"); }
   }
   $("btnClose").addEventListener("click", closePlayer);

@@ -118,6 +118,14 @@
   }
 
   /* ===== Recently played ===== */
+  .catbar { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 4px; scrollbar-width: none; }
+  .catbar::-webkit-scrollbar { display: none; }
+  .catbar.hidden { display: none; }
+  .catbar button { flex: none; border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.85); color: #1d2b22; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+  .catbar button:hover { background: #fff; }
+  .catbar button.on { background: #1d2b22; color: #fff; }
+  html[data-theme="dark"] .catbar button { background: rgba(20,30,40,0.8); color: #e8f0f4; }
+  html[data-theme="dark"] .catbar button.on { background: #ffd23f; color: #1a2a22; }
   .recent { margin-bottom: 12px; --label: 10px; --radius: 12px; }
   .recent h2 {
     font-size: 12px; color: #fff; margin-bottom: 6px;
@@ -342,9 +350,21 @@
   #btnSlow.on { background: #ffd23f; color: #1a2a22; }
   #btnSlow:disabled { opacity: .35; cursor: not-allowed; }
   #btnAuto.on { background: #ffd23f; color: #1a2a22; }
-  #btnAuto:disabled { opacity: .35; cursor: not-allowed; }
+  #btnAuto:disabled, #btnHold:disabled { opacity: .35; cursor: not-allowed; }
+  #btnHold.on { background: #ffd23f; color: #1a2a22; }
+  #btnMacro:disabled { opacity: .35; cursor: not-allowed; }
+  #btnMacro.on { background: #ffd23f; color: #1a2a22; }
+  .mcloop { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: inherit; cursor: pointer; }
+  .acstrip button.rec { background: #ff5c5c; color: #fff; }
   .acstrip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 12px; background: #132336; color: #e8f1fb; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.1); }
   .acstrip.hidden { display: none; }
+  .acstrip button.alt { background: #5b6b7d; color: #fff; }
+  .acstrip button.alt.listening { background: #ffd23f; color: #1a2a22; }
+  .acstrip button.hidden, .acstrip select.hidden { display: none; }
+  .acstrip select { padding: 6px 8px; border-radius: 10px; border: 2px solid rgba(120,190,255,0.5); background: #fff; color: #1d2b22; font: inherit; font-size: 13px; }
+  .acstrip input[type=range] { width: 220px; max-width: 55vw; padding: 0; border: 0; background: transparent; accent-color: #ffd23f; }
+  .acstrip .spval { min-width: 42px; font-weight: 700; }
+  #spReset { background: #5b6b7d; color: #fff; }
   .acstrip .aclabel { font-weight: 700; }
   .acstrip input { width: 110px; padding: 6px 10px; border-radius: 10px; border: 2px solid rgba(120,190,255,0.5); background: #fff; color: #1d2b22; font: inherit; font-size: 14px; }
   .acstrip input:focus { outline: none; border-color: #3d8bff; }
@@ -394,6 +414,11 @@
   }
   .center.full .bar { padding: 5px 10px; background: #0d1722; }
   .center.full .frameBox { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
+  .pickLay { position: absolute; inset: 0; z-index: 20; cursor: crosshair; background: rgba(0,0,0,0.35); display: flex; align-items: flex-start; justify-content: center; padding-top: 14px; }
+  .pickLay span { background: #ffd23f; color: #1a2a22; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 10px; pointer-events: none; }
+  .pickLay.hidden, .acMark.hidden { display: none; }
+  .acMark { position: absolute; z-index: 19; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 3px solid #ff3b3b; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 2px #fff, 0 0 10px rgba(0,0,0,.5); }
+  .acMark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #ff3b3b; border-radius: 50%; }
   .frameBox iframe { width: 100%; height: 100%; border: none; display: block; }
   .brandplain { background: radial-gradient(circle at 50% 40%, #1f3346, #0d1722); }
   .brandplain .fallback {
@@ -504,20 +529,48 @@
       <div class="bar">
         <div class="title"><span id="playerTitle"></span><small id="playerStatus">loading...</small></div>
         <button type="button" id="btnReload" class="icon" title="Restart this game" aria-label="Restart this game"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><polyline points="20 4 20 9 15 9"/></svg></button>
-        <button type="button" id="btnSlow" class="icon slow" title="Game speed: normal. Click for slow mode" aria-label="Game speed">1&times;</button>
+        <button type="button" id="btnSlow" class="icon slow" title="Game speed: normal. Click to change the speed" aria-label="Game speed">1&times;</button>
         <button type="button" id="btnAuto" class="icon" title="Autoclicker" aria-label="Autoclicker" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"/></svg></button>
+        <button type="button" id="btnHold" class="icon" title="Hold a key" aria-label="Hold a key" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/></svg></button>
+        <button type="button" id="btnMacro" class="icon" title="Macro recorder" aria-label="Macro recorder" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>
         <button type="button" id="btnLink" class="icon" title="Copy link to this game" aria-label="Copy link to this game"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button>
         <button type="button" id="btnFull" class="icon" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
         <button type="button" id="btnClose" class="close icon" title="Close game" aria-label="Close game"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
+      <div class="acstrip hidden" id="spStrip">
+        <span class="aclabel">Speed</span>
+        <input type="range" id="spRange" min="0.25" max="5" step="0.25" value="1" aria-label="Game speed">
+        <span class="spval" id="spVal">1&times;</span>
+        <button type="button" id="spReset">Normal</button>
+        <span class="acread">Slide from 0.25&times; (slow) up to 5&times; (fast).</span>
+      </div>
+      <div class="acstrip hidden" id="mcStrip">
+        <span class="aclabel">Macro</span>
+        <button type="button" id="mcRec">&#9679; Record</button>
+        <button type="button" id="mcPlay">Play</button>
+        <label class="mcloop"><input type="checkbox" id="mcLoop"> Loop</label>
+        <button type="button" class="alt" id="mcClear">Clear</button>
+        <span class="acread" id="mcRead">Click Record, then play in the game. Click Stop, then Play to repeat it.</span>
+      </div>
+      <div class="acstrip hidden" id="hkStrip">
+        <span class="aclabel">Hold a key</span>
+        <button type="button" class="alt" id="hkKeyBtn">Choose key</button>
+        <button type="button" id="hkGo">Hold</button>
+        <span class="acread" id="hkRead">Click "Choose key", then press the key you want held down.</span>
+      </div>
       <div class="acstrip hidden" id="acStrip">
         <span class="aclabel">Autoclicker</span>
         <input type="number" id="acRate" min="1" max="100000" step="1" value="1000" inputmode="numeric" aria-label="Clicks per second">
-        <span class="acunit">clicks/sec</span>
+        <span class="acunit">per sec</span>
+        <select id="acMode" aria-label="What to click"><option value="mouse">Mouse click</option><option value="key">Keyboard key</option></select>
+        <button type="button" class="alt hidden" id="acKeyBtn">Choose key</button>
+        <button type="button" class="alt" id="acPick">Pick spot</button>
         <button type="button" id="acGo">Start</button>
         <span class="acread" id="acRead">Clicks wherever your mouse is over the game.</span>
       </div>
       <div class="frameBox">
+        <div class="pickLay hidden" id="acPickLay"><span>Click the spot the autoclicker should click</span></div>
+        <div class="acMark hidden" id="acMark"></div>
         <div class="loader hidden indet" id="loader" role="status" aria-live="polite">
           <div class="lname" id="loaderName"></div>
           <div class="track"><div class="fill" id="loaderFill"></div></div>
@@ -534,6 +587,8 @@
     </div>
     <div class="side right" id="sideR"></div>
   </section>
+
+  <nav class="catbar hidden" id="catBar" aria-label="Game categories"></nav>
 
   <section class="recent hidden" id="favbar" aria-label="Favorites">
     <h2>&#9733; Favorites</h2>
@@ -613,8 +668,8 @@
     { name: "Friday Night Funkin'", img: "friday-night-funkin", url: "", gz: "friday-night-funkin", pack: ["chatworld-games-26.js","chatworld-games-27.js","chatworld-games-28.js"], fix: [['<div id="openfl-content"></div>', "<div id=\"openfl-content\"></div><script>(function(){var ctxs=[];[\"AudioContext\",\"webkitAudioContext\"].forEach(function(n){var O=window[n];if(!O)return;var W=function(a){var c=new O(a);ctxs.push(c);return c;};W.prototype=O.prototype;try{window[n]=W;}catch(e){}});function go(){ctxs.forEach(function(c){try{if(c.state!==\"running\")c.resume();}catch(e){}});}var ov=document.createElement(\"div\");ov.style.cssText=\"position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 22px sans-serif;cursor:pointer\";ov.textContent=\"Click to start\";function dismiss(){go();if(ov.parentNode)ov.parentNode.removeChild(ov);window.focus();}ov.addEventListener(\"pointerdown\",dismiss);document.addEventListener(\"keydown\",function(){go();if(ov.parentNode)ov.parentNode.removeChild(ov);},true);document.addEventListener(\"pointerdown\",go,true);document.addEventListener(\"keydown\",go,true);document.body.appendChild(ov);})();<\/script>"]], cats: ["Arcade"] },
     { name: "Google Dino", img: "google-dino", url: "", gz: "google-dino", pack: "chatworld-games-29.js", cats: ["Runner", "Arcade"] },
     { name: "Little Alchemy 2", img: "little-alchemy-2", url: "", gz: "little-alchemy-2", pack: ["chatworld-games-30.js","chatworld-games-31.js"], cats: ["Puzzle"] },
-    { name: "Eaglercraft 26.2",   img: "eaglercraft",     url: "https://my1launcher.github.io/minecrafter/", cats: ["Sandbox"] },
-    { name: "Eaglercraft 1.8.8",  img: "eaglercraft-188", url: "https://my1launcher.github.io/1.8.8/",       cats: ["Sandbox"] },
+    { name: "Eaglercraft 26.2",   img: "eaglercraft",     url: "", gz: "eaglercraft-26-2", pack: ["chatworld-games-33.js", "chatworld-games-34.js", "chatworld-games-35.js"], cats: ["Sandbox"] },
+    { name: "Eaglercraft 1.8.8",  img: "eaglercraft-188", url: "", gz: "eaglercraft-1-8-8", pack: "chatworld-games-32.js", cats: ["Sandbox"] },
     { name: "Era Ball",        img: "eraball",       url: "https://eraball.com",                        cats: ["Sports"] },
     { name: "Chess",           img: "chess",         url: "https://chess.com",                          cats: ["Strategy"], newTab: true },
     { name: "Bacon May Die",   img: "bacon",         url: "", gz: "bacon-may-die", pack: "chatworld-games-22.js", cats: ["Action"] },
@@ -667,51 +722,51 @@
     { name: "Subway Surfers", img: "subway-surfers", url: "", gz: "subway-surfers", pack: ["chatworld-games-14.js", "chatworld-games-15.js"], cats: ["Runner", "Arcade", "Action"] },
     { name: "1 on 1 Soccer", img: "c-1-on-1-soccer", url: "", gz: "1-on-1-soccer", live: "baseball-garden2/bmr8.png", cats: ["Sports"] },
     { name: "1 on 1 Tennis", img: "c-1-on-1-tennis", url: "", gz: "1-on-1-tennis", live: "baseball-garden2/a0wu.png", cats: ["Sports"] },
-    { name: "Eaglercraft 1.12", img: "c-1.12", url: "", gz: "1.12", live: "light-bulb-socks/j61r.png", cats: ["Minecraft"] },
-    { name: "Eaglercraft 1.12 WASM", img: "c-1.12_WASM", url: "", gz: "1.12_WASM", live: "recycle-snow/x61r.png", cats: ["Minecraft"] },
-    { name: "Eaglercraft 1.5", img: "c-1.5", url: "", gz: "1.5", live: "camping-sunset/U0R1.png", cats: ["Minecraft"] },
-    { name: "10 Minutes Till Dawn", img: "c-10-minutes-till-dawn", url: "", gz: "10-minutes-till-dawn", live: "bananagenius/RusJ.png", cats: ["Arcade"] },
+    { name: "Eaglercraft 1.12", img: "c-1.12", url: "", gz: "1.12", live: "light-bulb-socks/j61r.png", cats: ["Sandbox"] },
+    { name: "Eaglercraft 1.12 WASM", img: "c-1.12_WASM", url: "", gz: "1.12_WASM", live: "recycle-snow/x61r.png", cats: ["Sandbox"] },
+    { name: "Eaglercraft 1.5", img: "c-1.5", url: "", gz: "1.5", live: "camping-sunset/U0R1.png", cats: ["Sandbox"] },
+    { name: "10 Minutes Till Dawn", img: "c-10-minutes-till-dawn", url: "", gz: "10-minutes-till-dawn", live: "bananagenius/RusJ.png", cats: ["Shooter", "Action"] },
     { name: "12 Mini Battles", img: "c-12-mini-battles", url: "", gz: "12-mini-battles", live: "pepper-green4/KHnO.png", cats: ["Shooter"] },
     { name: "2048 Cupcakes", img: "c-2048-cupcakes", url: "", gz: "2048-cupcakes", live: "crown-snakes/KzM3.png", cats: ["Puzzle"] },
-    { name: "3D Flight Simulator", img: "c-3D-flight-simulator", url: "", gz: "3D-flight-simulator", live: "sea-creature-sponge2/KpuY.png", cats: ["Arcade"] },
+    { name: "3D Flight Simulator", img: "c-3D-flight-simulator", url: "", gz: "3D-flight-simulator", live: "sea-creature-sponge2/KpuY.png", cats: ["Simulation"] },
     { name: "3D Free Kick", img: "c-3d-free-kick", url: "", gz: "3d-free-kick", live: "sunny-apples/jRd1.png", cats: ["Sports"] },
-    { name: "8 Ball Classic", img: "c-8-ball-classic", url: "", gz: "8-ball-classic", live: "sunny-apples/5S81.png", cats: ["Arcade"] },
-    { name: "9007199254740992", img: "c-9007199254740992", url: "", gz: "9007199254740992", live: "crown-snakes/NYkE.png", cats: ["Arcade"] },
+    { name: "8 Ball Classic", img: "c-8-ball-classic", url: "", gz: "8-ball-classic", live: "sunny-apples/5S81.png", cats: ["Sports"] },
+    { name: "9007199254740992", img: "c-9007199254740992", url: "", gz: "9007199254740992", live: "crown-snakes/NYkE.png", cats: ["Clicker"] },
     { name: "Agar.io Lite", img: "c-agar-io-lite", url: "", gz: "agar-io-lite", live: "crown-snakes/zOb8.png", cats: ["Multiplayer"] },
-    { name: "Age of War", img: "c-age-of-war", url: "", gz: "age-of-war", live: "camping-sunset/cxdU.png", cats: ["Shooter"] },
-    { name: "Age of War 2", img: "c-age-of-war-2", url: "", gz: "age-of-war-2", live: "light-bulb-socks2/kfPv.png", cats: ["Shooter"] },
-    { name: "Ages of Conflict", img: "c-ages-of-conflict", url: "", gz: "ages-of-conflict", live: "tomato-for-potato/Q4Xb.png", cats: ["Arcade"] },
-    { name: "Eaglercraft Alpha 1.2.6", img: "c-Alpha_1.2.6", url: "", gz: "Alpha_1.2.6", live: "baseball-garden2/nqxN.png", cats: ["Minecraft"] },
-    { name: "Angry Birds", img: "c-angry-birds", url: "", gz: "angry-birds", live: "saturn-solar-nice/22kc.png", cats: ["Arcade"] },
-    { name: "Angry Birds Showdown", img: "c-angry-birds-showdown", url: "", gz: "angry-birds-showdown", live: "rock-stone-glass/yZnR.png", cats: ["Arcade"] },
-    { name: "Angry Birds Space", img: "c-angry-birds-space", url: "", gz: "angry-birds-space", live: "mountain-skateboard/ndEN.png", cats: ["Platformer"] },
+    { name: "Age of War", img: "c-age-of-war", url: "", gz: "age-of-war", live: "camping-sunset/cxdU.png", cats: ["Strategy"] },
+    { name: "Age of War 2", img: "c-age-of-war-2", url: "", gz: "age-of-war-2", live: "light-bulb-socks2/kfPv.png", cats: ["Strategy"] },
+    { name: "Ages of Conflict", img: "c-ages-of-conflict", url: "", gz: "ages-of-conflict", live: "tomato-for-potato/Q4Xb.png", cats: ["Strategy"] },
+    { name: "Eaglercraft Alpha 1.2.6", img: "c-Alpha_1.2.6", url: "", gz: "Alpha_1.2.6", live: "baseball-garden2/nqxN.png", cats: ["Sandbox"] },
+    { name: "Angry Birds", img: "c-angry-birds", url: "", gz: "angry-birds", live: "saturn-solar-nice/22kc.png", cats: ["Puzzle"] },
+    { name: "Angry Birds Showdown", img: "c-angry-birds-showdown", url: "", gz: "angry-birds-showdown", live: "rock-stone-glass/yZnR.png", cats: ["Puzzle"] },
+    { name: "Angry Birds Space", img: "c-angry-birds-space", url: "", gz: "angry-birds-space", live: "mountain-skateboard/ndEN.png", cats: ["Puzzle"] },
     { name: "Awesome Tanks", img: "c-awesome-tanks", url: "", gz: "awesome-tanks", live: "sunny-apples/YKNZ.png", cats: ["Arcade"] },
     { name: "Backrooms", img: "c-backrooms", url: "", gz: "backrooms", live: "lemon-building/5ngi.png", cats: ["Horror"] },
     { name: "Bad Ice Cream", img: "c-bad-ice-cream", url: "", gz: "bad-ice-cream", live: "sunny-apples/JFba.png", cats: ["Puzzle"] },
     { name: "Bad Ice Cream 2", img: "c-bad-ice-cream-2", url: "", gz: "bad-ice-cream-2", live: "alien-planets/rjGr.png", cats: ["Puzzle"] },
     { name: "Bad Ice Cream 3", img: "c-bad-ice-cream-3", url: "", gz: "bad-ice-cream-3", live: "earth-spaceship/0W4T.png", cats: ["Puzzle"] },
-    { name: "Bad Parenting", img: "c-bad-parenting", url: "", gz: "bad-parenting", live: "lemonstudywork2/OAuu.png", cats: ["Arcade"] },
-    { name: "Bad Piggies", img: "c-bad-piggies", url: "", gz: "bad-piggies", live: "pepperpurple/Zsca.png", cats: ["Arcade"] },
-    { name: "Bad Time Simulator", img: "c-bad-time-simulator", url: "", gz: "bad-time-simulator", live: "alien-planets/iXW4.png", cats: ["Arcade"] },
+    { name: "Bad Parenting", img: "c-bad-parenting", url: "", gz: "bad-parenting", live: "lemonstudywork2/OAuu.png", cats: ["Action"] },
+    { name: "Bad Piggies", img: "c-bad-piggies", url: "", gz: "bad-piggies", live: "pepperpurple/Zsca.png", cats: ["Puzzle"] },
+    { name: "Bad Time Simulator", img: "c-bad-time-simulator", url: "", gz: "bad-time-simulator", live: "alien-planets/iXW4.png", cats: ["Fighting", "Action"] },
     { name: "Baldi's Basics", img: "c-baldis-basics", url: "", gz: "baldis-basics", live: "sea-creature-sponge2/KyD8.png", cats: ["Horror"] },
-    { name: "Bank Robbery 2", img: "c-bank-robbery-2", url: "", gz: "bank-robbery-2", live: "cookies-donuts-ok2/eWHJ.png", cats: ["Arcade"] },
-    { name: "Bank Robbery 3", img: "c-bank-robbery-3", url: "", gz: "bank-robbery-3", live: "cookies-donuts-ok/IAJH.png", cats: ["Arcade"] },
+    { name: "Bank Robbery 2", img: "c-bank-robbery-2", url: "", gz: "bank-robbery-2", live: "cookies-donuts-ok2/eWHJ.png", cats: ["Action"] },
+    { name: "Bank Robbery 3", img: "c-bank-robbery-3", url: "", gz: "bank-robbery-3", live: "cookies-donuts-ok/IAJH.png", cats: ["Action"] },
     { name: "Baseball Bros", img: "c-baseball-bros", url: "", gz: "baseball-bros", live: "moon-skies-stars/I591.png", cats: ["Sports"] },
     { name: "Basket Bros", img: "c-basket-bros", url: "", gz: "basket-bros", live: "baseball-garden2/MMm7.png", cats: ["Sports"] },
     { name: "Basket Random", img: "c-basket-random", url: "", gz: "basket-random", live: "alien-planets/fCun.png", cats: ["Sports"] },
     { name: "Basketball Legends", img: "c-basketball-legends", url: "", gz: "basketball-legends", live: "baseball-garden/vfdD.png", cats: ["Sports"] },
-    { name: "Eaglercraft Beta 1.3", img: "c-Beta_1.3", url: "", gz: "Beta_1.3", live: "alien-planets/HqaM.png", cats: ["Minecraft"] },
+    { name: "Eaglercraft Beta 1.3", img: "c-Beta_1.3", url: "", gz: "Beta_1.3", live: "alien-planets/HqaM.png", cats: ["Sandbox"] },
     { name: "Big Ice Tower Tiny Square", img: "c-big-ice-tower-tiny-square", url: "", gz: "big-ice-tower-tiny-square", live: "alien-planets/J09H.png", cats: ["Platformer"] },
     { name: "Big Neon Tower Tiny Square", img: "c-big-neon-tower-tiny-square", url: "", gz: "big-neon-tower-tiny-square", live: "earth-spaceship/ct1u.png", cats: ["Platformer"] },
     { name: "Big Tower Tiny Square", img: "c-big-tower-tiny-square", url: "", gz: "big-tower-tiny-square", live: "alien-planets/fhp8.png", cats: ["Platformer"] },
     { name: "Big Tower Tiny Square 2", img: "c-big-tower-tiny-square-2", url: "", gz: "big-tower-tiny-square-2", live: "earth-spaceship/mIoU.png", cats: ["Platformer"] },
-    { name: "Bit Planes", img: "c-bit-planes", url: "", gz: "bit-planes", live: "crown-snakes/FP95.png", cats: ["Arcade"] },
+    { name: "Bit Planes", img: "c-bit-planes", url: "", gz: "bit-planes", live: "crown-snakes/FP95.png", cats: ["Action"] },
     { name: "Blocky Snakes", img: "c-blocky-snakes", url: "", gz: "blocky-snakes", live: "tomato-for-rain/VY62.png", cats: ["Arcade"] },
-    { name: "Bloons TD", img: "c-bloons-TD", url: "", gz: "bloons-TD", live: "baseball-garden2/TKBp.png", cats: ["Arcade"] },
-    { name: "Bloons TD 2", img: "c-bloons-TD-2", url: "", gz: "bloons-TD-2", live: "baseball-garden2/e5QZ.png", cats: ["Arcade"] },
-    { name: "Bloons TD 3", img: "c-bloons-TD-3", url: "", gz: "bloons-TD-3", live: "baseball-garden/cupJ.png", cats: ["Arcade"] },
-    { name: "Bloons TD 4", img: "c-bloons-TD-4", url: "", gz: "bloons-TD-4", live: "camping-sunset/ID5n.png", cats: ["Arcade"] },
-    { name: "Bloons TD 5", img: "c-bloons-TD-5", url: "", gz: "bloons-TD-5", live: "mountain-skateboard/NUJA.png", cats: ["Arcade"] },
+    { name: "Bloons TD", img: "c-bloons-TD", url: "", gz: "bloons-TD", live: "baseball-garden2/TKBp.png", cats: ["Strategy"] },
+    { name: "Bloons TD 2", img: "c-bloons-TD-2", url: "", gz: "bloons-TD-2", live: "baseball-garden2/e5QZ.png", cats: ["Strategy"] },
+    { name: "Bloons TD 3", img: "c-bloons-TD-3", url: "", gz: "bloons-TD-3", live: "baseball-garden/cupJ.png", cats: ["Strategy"] },
+    { name: "Bloons TD 4", img: "c-bloons-TD-4", url: "", gz: "bloons-TD-4", live: "camping-sunset/ID5n.png", cats: ["Strategy"] },
+    { name: "Bloons TD 5", img: "c-bloons-TD-5", url: "", gz: "bloons-TD-5", live: "mountain-skateboard/NUJA.png", cats: ["Strategy"] },
     { name: "Bloxorz", img: "c-bloxorz", url: "", gz: "bloxorz", live: "pepperpurple/iNwU.png", cats: ["Puzzle"] },
     { name: "Blumgi Racers", img: "c-blumgi-racers", url: "", gz: "blumgi-racers", live: "alien-planets/GLz8.png", cats: ["Racing"] },
     { name: "Blumgi Rocket", img: "c-blumgi-rocket", url: "", gz: "blumgi-rocket", live: "alien-planets/BahU.png", cats: ["Arcade"] },
@@ -720,22 +775,22 @@
     { name: "Bob the Robber 5", img: "c-bob-the-robber-5", url: "", gz: "bob-the-robber-5", live: "birds-ok9/75WY.png", cats: ["Platformer"] },
     { name: "Bouncy Motors", img: "c-bouncy-motors", url: "", gz: "bouncy-motors", live: "bananagenius/4XZG.png", cats: ["Racing"] },
     { name: "Bow Masters", img: "c-bow-masters", url: "", gz: "bow-masters", live: "telephone-water/hx6D.png", cats: ["Shooter"] },
-    { name: "Boxel Rebound", img: "c-boxel-rebound", url: "", gz: "boxel-rebound", live: "crown-snakes/11ur.png", cats: ["Arcade"] },
-    { name: "Breaking the Bank", img: "c-breaking-the-bank", url: "", gz: "breaking-the-bank", live: "camping-sunset/BXvJ.png", cats: ["Arcade"] },
-    { name: "Bubble Shooter", img: "c-bubble-shooter", url: "", gz: "bubble-shooter", live: "earth-spaceship/LOYS.png", cats: ["Shooter", "Puzzle"] },
-    { name: "Burrito Bison Launcha Libre", img: "c-burrito-bison-launcha-libre", url: "", gz: "burrito-bison-launcha-libre", live: "backpack-blue-sky/ceI5.png", cats: ["Arcade"] },
+    { name: "Boxel Rebound", img: "c-boxel-rebound", url: "", gz: "boxel-rebound", live: "crown-snakes/11ur.png", cats: ["Platformer"] },
+    { name: "Breaking the Bank", img: "c-breaking-the-bank", url: "", gz: "breaking-the-bank", live: "camping-sunset/BXvJ.png", cats: ["Puzzle", "Action"] },
+    { name: "Bubble Shooter", img: "c-bubble-shooter", url: "", gz: "bubble-shooter", live: "earth-spaceship/LOYS.png", cats: ["Puzzle"] },
+    { name: "Burrito Bison Launcha Libre", img: "c-burrito-bison-launcha-libre", url: "", gz: "burrito-bison-launcha-libre", live: "backpack-blue-sky/ceI5.png", cats: ["Action"] },
     { name: "Candy Crush", img: "c-candy-crush", url: "", gz: "candy-crush", live: "alien-planets/9tgY.png", cats: ["Puzzle"] },
     { name: "Capybara Clicker", img: "c-capybara-clicker", url: "", gz: "capybara-clicker", live: "birds-nice3/3XU2.png", cats: ["Clicker"] },
-    { name: "Car Drawing", img: "c-car-drawing", url: "", gz: "car-drawing", live: "keyboard-mouse-screen/Z9o1.png", cats: ["Racing"] },
+    { name: "Car Drawing", img: "c-car-drawing", url: "", gz: "car-drawing", live: "keyboard-mouse-screen/Z9o1.png", cats: ["Puzzle"] },
     { name: "Car King Arena", img: "c-car-king-arena", url: "", gz: "car-king-arena", live: "moon-skies-galaxy/Iy5n.png", cats: ["Racing"] },
-    { name: "Chaos Faction 2", img: "c-chaos-faction-2", url: "", gz: "chaos-faction-2", live: "grass-and-football/RpcR.png", cats: ["Arcade"] },
+    { name: "Chaos Faction 2", img: "c-chaos-faction-2", url: "", gz: "chaos-faction-2", live: "grass-and-football/RpcR.png", cats: ["Shooter"] },
     { name: "CircloO", img: "c-circloO", url: "", gz: "circloO", live: "alien-planets/koMa.png", cats: ["Arcade"] },
     { name: "CircloO 2", img: "c-circloO-2", url: "", gz: "circloO-2", live: "alien-planets/JHtQ.png", cats: ["Arcade"] },
-    { name: "Clash of Vikings", img: "c-clash-of-vikings", url: "", gz: "clash-of-vikings", live: "alien-planets/ougE.png", cats: ["Arcade"] },
+    { name: "Clash of Vikings", img: "c-clash-of-vikings", url: "", gz: "clash-of-vikings", live: "alien-planets/ougE.png", cats: ["Strategy"] },
     { name: "Cleanup.io", img: "c-cleanup-io", url: "", gz: "cleanup-io", live: "moon-skies-stars/dMH2.png", cats: ["Multiplayer"] },
-    { name: "Cluster Rush", img: "c-cluster-rush", url: "", gz: "cluster-rush", live: "tomato-for-potato/onEJ.png", cats: ["Arcade"] },
+    { name: "Cluster Rush", img: "c-cluster-rush", url: "", gz: "cluster-rush", live: "tomato-for-potato/onEJ.png", cats: ["Platformer"] },
     { name: "Coreball", img: "c-coreball", url: "", gz: "coreball", live: "crown-snakes/6tww.png", cats: ["Arcade"] },
-    { name: "Crazy Cattle 3D", img: "c-crazy-cattle-3D", url: "", gz: "crazy-cattle-3D", live: "runninghiking2/k1Hf.png", cats: ["Puzzle"] },
+    { name: "Crazy Cattle 3D", img: "c-crazy-cattle-3D", url: "", gz: "crazy-cattle-3D", live: "runninghiking2/k1Hf.png", cats: ["Action"] },
     { name: "Crazy Crash Landing", img: "c-crazy-crash-landing", url: "", gz: "crazy-crash-landing", live: "bananagenius/GREP.png", cats: ["Arcade"] },
     { name: "Crazy Motorcycle", img: "c-crazy-motorcycle", url: "", gz: "crazy-motorcycle", live: "moon-skies-galaxy/LAeE.png", cats: ["Racing"] },
     { name: "Cut the Rope", img: "c-cut-the-rope", url: "", gz: "cut-the-rope", live: "build-create-energy/2jqW.png", cats: ["Puzzle"] },
@@ -745,12 +800,12 @@
     { name: "Dadish", img: "c-dadish", url: "", gz: "dadish", live: "earth-spaceship/IzTk.png", cats: ["Platformer"] },
     { name: "Dadish 2", img: "c-dadish-2", url: "", gz: "dadish-2", live: "earth-spaceship/Tj36.png", cats: ["Platformer"] },
     { name: "Dadish 3", img: "c-dadish-3", url: "", gz: "dadish-3", live: "earth-spaceship/8d9a.png", cats: ["Platformer"] },
-    { name: "Deadly Descent", img: "c-deadly-descent", url: "", gz: "deadly-descent", live: "build-create-energy/1Kbp.png", cats: ["Arcade"] },
-    { name: "Death Chase", img: "c-death-chase", url: "", gz: "death-chase", live: "bananagenius/v7iI.png", cats: ["Arcade"] },
+    { name: "Deadly Descent", img: "c-deadly-descent", url: "", gz: "deadly-descent", live: "build-create-energy/1Kbp.png", cats: ["Action"] },
+    { name: "Death Chase", img: "c-death-chase", url: "", gz: "death-chase", live: "bananagenius/v7iI.png", cats: ["Racing"] },
     { name: "Death Run 3D", img: "c-death-run-3D", url: "", gz: "death-run-3D", live: "baseball-garden/F4m4.png", cats: ["Platformer"] },
     { name: "Demolition Derby Crash Racing", img: "c-demolition-derby-crash-racing", url: "", gz: "demolition-derby-crash-racing", live: "rainwind-snow/QuoI.png", cats: ["Racing"] },
     { name: "Doodle Jump", img: "c-doodle-jump", url: "", gz: "doodle-jump", live: "crown-snakes/bIqu.png", cats: ["Platformer"] },
-    { name: "Draw Climber", img: "c-draw-climber", url: "", gz: "draw-climber", live: "crown-snakes/X1y7.png", cats: ["Arcade"] },
+    { name: "Draw Climber", img: "c-draw-climber", url: "", gz: "draw-climber", live: "crown-snakes/X1y7.png", cats: ["Puzzle"] },
     { name: "Dreadhead Parkour", img: "c-dreadhead-parkour", url: "", gz: "dreadhead-parkour", live: "earth-spaceship/9il5.png", cats: ["Platformer"] },
     { name: "Drift Hunters Pro", img: "c-drift-hunters-pro", url: "", gz: "drift-hunters-pro", live: "runninghiking2/0fnt.png", cats: ["Racing"] },
     { name: "Duck Life", img: "c-duck-life", url: "", gz: "duck-life", live: "baseball-garden/DJaX.png", cats: ["Arcade"] },
@@ -759,23 +814,23 @@
     { name: "Duck Life 4", img: "c-duck-life-4", url: "", gz: "duck-life-4", live: "moon-skies-galaxy/F1WB.png", cats: ["Arcade"] },
     { name: "Duck Life 5", img: "c-duck-life-5", url: "", gz: "duck-life-5", live: "saturn-solar-nice/WAqd.png", cats: ["Arcade"] },
     { name: "Ducklings.io", img: "c-ducklings-io", url: "", gz: "ducklings-io", live: "pepper-green4/PivU.png", cats: ["Multiplayer"] },
-    { name: "Earn to Die", img: "c-earn-to-die", url: "", gz: "earn-to-die", live: "birds-ok9/S6bV.png", cats: ["Arcade"] },
-    { name: "Earn to Die 2", img: "c-earn-to-die-2", url: "", gz: "earn-to-die-2", live: "tomato-for-potato/e6rZ.png", cats: ["Arcade"] },
+    { name: "Earn to Die", img: "c-earn-to-die", url: "", gz: "earn-to-die", live: "birds-ok9/S6bV.png", cats: ["Racing"] },
+    { name: "Earn to Die 2", img: "c-earn-to-die-2", url: "", gz: "earn-to-die-2", live: "tomato-for-potato/e6rZ.png", cats: ["Racing"] },
     { name: "Eggy Car", img: "c-eggy-car", url: "", gz: "eggy-car", live: "earth-spaceship/ppgO.png", cats: ["Racing"] },
     { name: "Elastic Face", img: "c-elastic-face", url: "", gz: "elastic-face", live: "crown-snakes/cGyK.png", cats: ["Arcade"] },
-    { name: "Escape Road", img: "c-escape-road", url: "", gz: "escape-road", live: "superoceanwater/M4lp.png", cats: ["Racing", "Puzzle"] },
-    { name: "Escape Road 2", img: "c-escape-road-2", url: "", gz: "escape-road-2", live: "umbrella-rain-snow/YHgb.png", cats: ["Racing", "Puzzle"] },
-    { name: "Escape Road 3", img: "c-escape-road-3", url: "", gz: "escape-road-3", live: "cookies-donuts-ok/Tpuj.png", cats: ["Racing", "Puzzle"] },
-    { name: "Escaping the Prison", img: "c-escaping-the-prison", url: "", gz: "escaping-the-prison", live: "keyboard-mouse-screen/5iHm.png", cats: ["Sports"] },
+    { name: "Escape Road", img: "c-escape-road", url: "", gz: "escape-road", live: "superoceanwater/M4lp.png", cats: ["Racing"] },
+    { name: "Escape Road 2", img: "c-escape-road-2", url: "", gz: "escape-road-2", live: "umbrella-rain-snow/YHgb.png", cats: ["Racing"] },
+    { name: "Escape Road 3", img: "c-escape-road-3", url: "", gz: "escape-road-3", live: "cookies-donuts-ok/Tpuj.png", cats: ["Racing"] },
+    { name: "Escaping the Prison", img: "c-escaping-the-prison", url: "", gz: "escaping-the-prison", live: "keyboard-mouse-screen/5iHm.png", cats: ["Puzzle", "Action"] },
     { name: "Eugene's Life", img: "c-eugenes-life", url: "", gz: "eugenes-life", live: "superoceanlava/uPUo.png", cats: ["Arcade"] },
-    { name: "Evil Glitch", img: "c-evil-glitch", url: "", gz: "evil-glitch", live: "crown-snakes/O2fu.png", cats: ["Arcade"] },
+    { name: "Evil Glitch", img: "c-evil-glitch", url: "", gz: "evil-glitch", live: "crown-snakes/O2fu.png", cats: ["Action"] },
     { name: "Fancy Pants Adventure", img: "c-fancy-pants-adventure", url: "", gz: "fancy-pants-adventure", live: "sunny-apples/m2Tw.png", cats: ["Platformer"] },
     { name: "Fancy Pants Adventure 2", img: "c-fancy-pants-adventure-2", url: "", gz: "fancy-pants-adventure-2", live: "moon-skies-stars/Rixm.png", cats: ["Platformer"] },
-    { name: "Fireboy and Watergirl", img: "c-fireboy-and-watergirl", url: "", gz: "fireboy-and-watergirl", live: "sunny-apples/ftkz.png", cats: ["Puzzle"] },
-    { name: "Fireboy and Watergirl 2", img: "c-fireboy-and-watergirl-2", url: "", gz: "fireboy-and-watergirl-2", live: "pepperpurple/c1Q4.png", cats: ["Puzzle"] },
-    { name: "Fireboy and Watergirl 3", img: "c-fireboy-and-watergirl-3", url: "", gz: "fireboy-and-watergirl-3", live: "pepperpurple/epzN.png", cats: ["Puzzle"] },
-    { name: "Fireboy and Watergirl 4", img: "c-fireboy-and-watergirl-4", url: "", gz: "fireboy-and-watergirl-4", live: "pepperpurple/L73i.png", cats: ["Puzzle"] },
-    { name: "Fleeing the Complex", img: "c-fleeing-the-complex", url: "", gz: "fleeing-the-complex", live: "sea-creature-sponge/AJLo.png", cats: ["Arcade"] },
+    { name: "Fireboy and Watergirl", img: "c-fireboy-and-watergirl", url: "", gz: "fireboy-and-watergirl", live: "sunny-apples/ftkz.png", cats: ["Puzzle", "Platformer"] },
+    { name: "Fireboy and Watergirl 2", img: "c-fireboy-and-watergirl-2", url: "", gz: "fireboy-and-watergirl-2", live: "pepperpurple/c1Q4.png", cats: ["Puzzle", "Platformer"] },
+    { name: "Fireboy and Watergirl 3", img: "c-fireboy-and-watergirl-3", url: "", gz: "fireboy-and-watergirl-3", live: "pepperpurple/epzN.png", cats: ["Puzzle", "Platformer"] },
+    { name: "Fireboy and Watergirl 4", img: "c-fireboy-and-watergirl-4", url: "", gz: "fireboy-and-watergirl-4", live: "pepperpurple/L73i.png", cats: ["Puzzle", "Platformer"] },
+    { name: "Fleeing the Complex", img: "c-fleeing-the-complex", url: "", gz: "fleeing-the-complex", live: "sea-creature-sponge/AJLo.png", cats: ["Puzzle", "Action"] },
     { name: "Flood Runner 2", img: "c-flood-runner-2", url: "", gz: "flood-runner-2", live: "sunny-apples/a3rN.png", cats: ["Platformer"] },
     { name: "Flood Runner 3", img: "c-flood-runner-3", url: "", gz: "flood-runner-3", live: "camping-sunset/dy45.png", cats: ["Platformer"] },
     { name: "Flood Runner 4", img: "c-flood-runner-4", url: "", gz: "flood-runner-4", live: "birds-nice3/EUnG.png", cats: ["Platformer"] },
@@ -783,7 +838,7 @@
     { name: "FNAF 2", img: "c-fnaf-2", url: "", gz: "fnaf-2", live: "build-create-energy/LNT8.png", cats: ["Horror"] },
     { name: "FNAF 3", img: "c-fnaf-3", url: "", gz: "fnaf-3", live: "rock-stone-glass/Oi5c.png", cats: ["Horror"] },
     { name: "FNAF 4", img: "c-fnaf-4", url: "", gz: "fnaf-4", live: "phone-mice-tv/uNjI.png", cats: ["Horror"] },
-    { name: "FNAF Sister Location", img: "c-fnaf-sister-location", url: "", gz: "fnaf-sister-location", live: "runninghiking/15LV.png", cats: ["Puzzle", "Horror"] },
+    { name: "FNAF Sister Location", img: "c-fnaf-sister-location", url: "", gz: "fnaf-sister-location", live: "runninghiking/15LV.png", cats: ["Puzzle"] },
     { name: "Football Bros", img: "c-football-bros", url: "", gz: "football-bros", live: "saturn-solar-nice/4zrA.png", cats: ["Sports"] },
     { name: "Football Legends", img: "c-football-legends", url: "", gz: "football-legends", live: "alien-planets/Gf9p.png", cats: ["Sports"] },
     { name: "Free Rider 3", img: "c-free-rider-3", url: "", gz: "free-rider-3", live: "baseball-garden2/rlC7.png", cats: ["Racing"] },
@@ -791,43 +846,43 @@
     { name: "Funny Battle", img: "c-funny-battle", url: "", gz: "funny-battle", live: "pepper-green4/Xfwc.png", cats: ["Shooter"] },
     { name: "Funny Mad Racing", img: "c-funny-mad-racing", url: "", gz: "funny-mad-racing", live: "nights-many-dark/wNrY.png", cats: ["Racing"] },
     { name: "Funny Shooter 2", img: "c-funny-shooter-2", url: "", gz: "funny-shooter-2", live: "sea-creature-sponge2/cORR.png", cats: ["Shooter"] },
-    { name: "Geometry Vibes", img: "c-geometry-vibes", url: "", gz: "geometry-vibes", live: "rock-stone-glass/JZZE.png", cats: ["Arcade"] },
-    { name: "Get on Top", img: "c-get-on-top", url: "", gz: "get-on-top", live: "crown-snakes/JhsO.png", cats: ["Arcade"] },
-    { name: "Gladi Hoppers", img: "c-gladi-hoppers", url: "", gz: "gladi-hoppers", live: "cookies-donuts-ok2/9fhl.png", cats: ["Arcade"] },
+    { name: "Geometry Vibes", img: "c-geometry-vibes", url: "", gz: "geometry-vibes", live: "rock-stone-glass/JZZE.png", cats: ["Platformer"] },
+    { name: "Get on Top", img: "c-get-on-top", url: "", gz: "get-on-top", live: "crown-snakes/JhsO.png", cats: ["Sports"] },
+    { name: "Gladi Hoppers", img: "c-gladi-hoppers", url: "", gz: "gladi-hoppers", live: "cookies-donuts-ok2/9fhl.png", cats: ["Fighting", "Action"] },
     { name: "Google Baseball", img: "c-google-baseball", url: "", gz: "google-baseball", live: "alien-planets/v9dP.png", cats: ["Sports"] },
     { name: "Granny", img: "c-granny", url: "", gz: "granny", live: "nights-many-dark/ufj7.png", cats: ["Horror"] },
     { name: "Granny 2", img: "c-granny-2", url: "", gz: "granny-2", live: "lemonstudywork2/c5Ey.png", cats: ["Horror"] },
-    { name: "Guess Their Answer", img: "c-guess-their-answer", url: "", gz: "guess-their-answer", live: "saturn-solar-nice/tu9y.png", cats: ["Arcade"] },
-    { name: "Hanger 2", img: "c-hanger-2", url: "", gz: "hanger-2", live: "crown-snakes/l1u1.png", cats: ["Arcade"] },
+    { name: "Guess Their Answer", img: "c-guess-their-answer", url: "", gz: "guess-their-answer", live: "saturn-solar-nice/tu9y.png", cats: ["Puzzle"] },
+    { name: "Hanger 2", img: "c-hanger-2", url: "", gz: "hanger-2", live: "crown-snakes/l1u1.png", cats: ["Action"] },
     { name: "Happy Wheels", img: "c-happy-wheels", url: "", gz: "happy-wheels", live: "birds-ok9/PGIb.png", cats: ["Racing"] },
     { name: "Helix Jump", img: "c-helix-jump", url: "", gz: "helix-jump", live: "camping-sunset/oYHT.png", cats: ["Platformer"] },
-    { name: "Highway Traffic", img: "c-highway-traffic", url: "", gz: "highway-traffic", live: "backpack-blue-sky/XV5S.png", cats: ["Arcade"] },
+    { name: "Highway Traffic", img: "c-highway-traffic", url: "", gz: "highway-traffic", live: "backpack-blue-sky/XV5S.png", cats: ["Racing"] },
     { name: "Hill Climb Racing Lite", img: "c-hill-climb-racing-lite", url: "", gz: "hill-climb-racing-lite", live: "sunny-apples/5xhR.png", cats: ["Racing"] },
-    { name: "Hole.io", img: "c-hole-io", url: "", gz: "hole-io", live: "light-bulb-socks/Iz5d.png", cats: ["Platformer", "Multiplayer"] },
-    { name: "House of Hazards", img: "c-house-of-hazards", url: "", gz: "house-of-hazards", live: "potato-spaceship/d9VH.png", cats: ["Arcade"] },
+    { name: "Hole.io", img: "c-hole-io", url: "", gz: "hole-io", live: "light-bulb-socks/Iz5d.png", cats: ["Multiplayer"] },
+    { name: "House of Hazards", img: "c-house-of-hazards", url: "", gz: "house-of-hazards", live: "potato-spaceship/d9VH.png", cats: ["Action"] },
     { name: "Hover Racer Drive", img: "c-hover-racer-drive", url: "", gz: "hover-racer-drive", live: "grass-and-football/IM7E.png", cats: ["Racing"] },
     { name: "Ice Dodo", img: "c-ice-dodo", url: "", gz: "ice-dodo", live: "birds-nice3/6PXU.png", cats: ["Arcade"] },
     { name: "Idle Breakout", img: "c-idle-breakout", url: "", gz: "idle-breakout", live: "crown-snakes/pltq.png", cats: ["Clicker"] },
     { name: "Idle Dice", img: "c-idle-dice", url: "", gz: "idle-dice", live: "pepperpurple/fC8o.png", cats: ["Clicker"] },
-    { name: "Eaglercraft Indev", img: "c-Indev", url: "", gz: "Indev", live: "crown-snakes/EiWP.png", cats: ["Minecraft"] },
-    { name: "Infiltrating the Airship", img: "c-infiltrating-the-airship", url: "", gz: "infiltrating-the-airship", live: "cookies-donuts-ok/vgqZ.png", cats: ["Arcade"] },
-    { name: "Iron Snout", img: "c-iron-snout", url: "", gz: "iron-snout", live: "earth-spaceship/1u3m.png", cats: ["Arcade"] },
-    { name: "Jacksmith", img: "c-jacksmith", url: "", gz: "jacksmith", live: "tomato-for-rain/8hvC.png", cats: ["Arcade"] },
-    { name: "Jetpack Joyride", img: "c-jetpack-joyride", url: "", gz: "jetpack-joyride", live: "phone-mice-tv/iFPU.png", cats: ["Arcade"] },
-    { name: "Jumping Shell", img: "c-jumping-shell", url: "", gz: "jumping-shell", live: "alien-planets/lzP5.png", cats: ["Sports", "Platformer"] },
-    { name: "Kart Bros", img: "c-kart-bros", url: "", gz: "kart-bros", live: "umbrella-rain-snow/5CZn.png", cats: ["Racing", "Sports"] },
-    { name: "Kittytoy", img: "c-kittytoy", url: "", gz: "kittytoy", live: "pepperpurple/SY3Q.png", cats: ["Arcade"] },
+    { name: "Eaglercraft Indev", img: "c-Indev", url: "", gz: "Indev", live: "crown-snakes/EiWP.png", cats: ["Sandbox"] },
+    { name: "Infiltrating the Airship", img: "c-infiltrating-the-airship", url: "", gz: "infiltrating-the-airship", live: "cookies-donuts-ok/vgqZ.png", cats: ["Puzzle", "Action"] },
+    { name: "Iron Snout", img: "c-iron-snout", url: "", gz: "iron-snout", live: "earth-spaceship/1u3m.png", cats: ["Fighting", "Action"] },
+    { name: "Jacksmith", img: "c-jacksmith", url: "", gz: "jacksmith", live: "tomato-for-rain/8hvC.png", cats: ["Simulation"] },
+    { name: "Jetpack Joyride", img: "c-jetpack-joyride", url: "", gz: "jetpack-joyride", live: "phone-mice-tv/iFPU.png", cats: ["Action"] },
+    { name: "Jumping Shell", img: "c-jumping-shell", url: "", gz: "jumping-shell", live: "alien-planets/lzP5.png", cats: ["Sports"] },
+    { name: "Kart Bros", img: "c-kart-bros", url: "", gz: "kart-bros", live: "umbrella-rain-snow/5CZn.png", cats: ["Sports", "Racing"] },
+    { name: "Kittytoy", img: "c-kittytoy", url: "", gz: "kittytoy", live: "pepperpurple/SY3Q.png", cats: ["Simulation"] },
     { name: "Learn to Fly", img: "c-learn-to-fly", url: "", gz: "learn-to-fly", live: "baseball-garden2/buMS.png", cats: ["Arcade"] },
     { name: "Learn to Fly 2", img: "c-learn-to-fly-2", url: "", gz: "learn-to-fly-2", live: "saturn-solar-nice/lTQ4.png", cats: ["Arcade"] },
     { name: "Learn to Fly 3", img: "c-learn-to-fly-3", url: "", gz: "learn-to-fly-3", live: "rainwind-snow/WkMf.png", cats: ["Arcade"] },
     { name: "Learn to Fly Idle", img: "c-learn-to-fly-idle", url: "", gz: "learn-to-fly-idle", live: "camping-sunset/EgPo.png", cats: ["Clicker"] },
     { name: "Madalin Stunt Cars 2", img: "c-madalin-stunt-cars-2", url: "", gz: "madalin-stunt-cars-2", live: "runninghiking/htsa.png", cats: ["Racing"] },
-    { name: "Madness Project Nexus", img: "c-madness-project-nexus", url: "", gz: "madness-project-nexus", live: "rock-stone-glass2/3AkQ.png", cats: ["Arcade"] },
-    { name: "Melon Playground", img: "c-melon-playground", url: "", gz: "melon-playground", live: "mountain-skateboard/9noD.png", cats: ["Arcade"] },
-    { name: "Merge Round Racers", img: "c-merge-round-racers", url: "", gz: "merge-round-racers", live: "alien-planets/8M1U.png", cats: ["Racing", "Puzzle"] },
+    { name: "Madness Project Nexus", img: "c-madness-project-nexus", url: "", gz: "madness-project-nexus", live: "rock-stone-glass2/3AkQ.png", cats: ["Shooter", "Action"] },
+    { name: "Melon Playground", img: "c-melon-playground", url: "", gz: "melon-playground", live: "mountain-skateboard/9noD.png", cats: ["Sandbox"] },
+    { name: "Merge Round Racers", img: "c-merge-round-racers", url: "", gz: "merge-round-racers", live: "alien-planets/8M1U.png", cats: ["Puzzle"] },
     { name: "Minesweeper", img: "c-minesweeper", url: "", gz: "minesweeper", live: "crown-snakes/OLUa.png", cats: ["Puzzle"] },
-    { name: "Monkey Mart", img: "c-monkey-mart", url: "", gz: "monkey-mart", live: "birds-ok9/uCGK.png", cats: ["Arcade"] },
-    { name: "Motherload", img: "c-motherload", url: "", gz: "motherload", live: "birds-ok9/5Phy.png", cats: ["Arcade"] },
+    { name: "Monkey Mart", img: "c-monkey-mart", url: "", gz: "monkey-mart", live: "birds-ok9/uCGK.png", cats: ["Simulation"] },
+    { name: "Motherload", img: "c-motherload", url: "", gz: "motherload", live: "birds-ok9/5Phy.png", cats: ["Simulation"] },
     { name: "Moto X3M", img: "c-moto-x3m", url: "", gz: "moto-x3m", live: "baseball-garden/LXoU.png", cats: ["Racing"] },
     { name: "Moto X3M 2", img: "c-moto-x3m-2", url: "", gz: "moto-x3m-2", live: "earth-spaceship/xPGM.png", cats: ["Racing"] },
     { name: "Moto X3M 3", img: "c-moto-x3m-3", url: "", gz: "moto-x3m-3", live: "baseball-garden2/p2WB.png", cats: ["Racing"] },
@@ -835,44 +890,44 @@
     { name: "Moto X3M Spooky Land", img: "c-moto-x3m-spooky-land", url: "", gz: "moto-x3m-spooky-land", live: "earth-spaceship/dxVg.png", cats: ["Racing"] },
     { name: "Moto X3M Winter", img: "c-moto-x3m-winter", url: "", gz: "moto-x3m-winter", live: "baseball-garden/rFqJ.png", cats: ["Racing"] },
     { name: "Murder", img: "c-murder", url: "", gz: "murder", live: "moon-skies-galaxy/TbOj.png", cats: ["Horror"] },
-    { name: "OpenTTD", img: "c-openTTD", url: "", gz: "openTTD", live: "recycle-snow/ljJP.png", cats: ["Arcade"] },
-    { name: "Opposite Day", img: "c-opposite-day", url: "", gz: "opposite-day", live: "crown-snakes/XPfz.png", cats: ["Arcade"] },
+    { name: "OpenTTD", img: "c-openTTD", url: "", gz: "openTTD", live: "recycle-snow/ljJP.png", cats: ["Simulation"] },
+    { name: "Opposite Day", img: "c-opposite-day", url: "", gz: "opposite-day", live: "crown-snakes/XPfz.png", cats: ["Puzzle"] },
     { name: "OvO", img: "c-ovo", url: "", gz: "ovo", live: "alien-planets/G65R.png", cats: ["Platformer"] },
     { name: "OvO 2", img: "c-ovo-2", url: "", gz: "ovo-2", live: "crown-snakes/d3Z6.png", cats: ["Platformer"] },
     { name: "OvO 3 Dimensions", img: "c-ovo-3-dimensions", url: "", gz: "ovo-3-dimensions", live: "superoceanwater/R6TH.png", cats: ["Platformer"] },
     { name: "Pac-Man", img: "c-pac-man", url: "", gz: "pac-man", live: "crown-snakes/bjrZ.png", cats: ["Arcade"] },
-    { name: "Papa's Bakeria", img: "c-papas-bakeria", url: "", gz: "papas-bakeria", live: "lemon-building/IEXA.png", cats: ["Arcade"] },
-    { name: "Papa's Burgeria", img: "c-papas-burgeria", url: "", gz: "papas-burgeria", live: "camping-sunset/u5Re.png", cats: ["Arcade"] },
-    { name: "Papa's Cheeseria", img: "c-papas-cheeseria", url: "", gz: "papas-cheeseria", live: "light-bulb-socks/CFgC.png", cats: ["Arcade"] },
-    { name: "Papa's Cupcakeria", img: "c-papas-cupcakeria", url: "", gz: "papas-cupcakeria", live: "moon-skies-stars/ec2v.png", cats: ["Arcade"] },
-    { name: "Papa's Donuteria", img: "c-papas-donuteria", url: "", gz: "papas-donuteria", live: "light-bulb-socks2/Gsqp.png", cats: ["Arcade"] },
-    { name: "Papa's Freezeria", img: "c-papas-freezeria", url: "", gz: "papas-freezeria", live: "kingsolarsystem/tFdO.png", cats: ["Arcade"] },
-    { name: "Papa's Hot Doggeria", img: "c-papas-hot-doggeria", url: "", gz: "papas-hot-doggeria", live: "moon-skies-galaxy/3h1f.png", cats: ["Shooter"] },
-    { name: "Papa's Pancakeria", img: "c-papas-pancakeria", url: "", gz: "papas-pancakeria", live: "kingsolarsystem/K7SA.png", cats: ["Arcade"] },
-    { name: "Papa's Pastaria", img: "c-papas-pastaria", url: "", gz: "papas-pastaria", live: "mountain-skateboard/uNWq.png", cats: ["Arcade"] },
-    { name: "Papa's Pizzeria", img: "c-papas-pizzeria", url: "", gz: "papas-pizzeria", live: "pepper-green4/4IG7.png", cats: ["Arcade"] },
-    { name: "Papa's Scooperia", img: "c-papas-scooperia", url: "", gz: "papas-scooperia", live: "umbrella-rain-wind/uZ8o.png", cats: ["Arcade"] },
-    { name: "Papa's Sushiria", img: "c-papas-sushiria", url: "", gz: "papas-sushiria", live: "rock-stone-glass2/w0kT.png", cats: ["Arcade"] },
-    { name: "Papa's Taco Mia", img: "c-papas-taco-mia", url: "", gz: "papas-taco-mia", live: "birds-nice3/2wz6.png", cats: ["Arcade"] },
-    { name: "Papa's Wingeria", img: "c-papas-wingeria", url: "", gz: "papas-wingeria", live: "potato-spaceship/owPG.png", cats: ["Arcade"] },
+    { name: "Papa's Bakeria", img: "c-papas-bakeria", url: "", gz: "papas-bakeria", live: "lemon-building/IEXA.png", cats: ["Simulation"] },
+    { name: "Papa's Burgeria", img: "c-papas-burgeria", url: "", gz: "papas-burgeria", live: "camping-sunset/u5Re.png", cats: ["Simulation"] },
+    { name: "Papa's Cheeseria", img: "c-papas-cheeseria", url: "", gz: "papas-cheeseria", live: "light-bulb-socks/CFgC.png", cats: ["Simulation"] },
+    { name: "Papa's Cupcakeria", img: "c-papas-cupcakeria", url: "", gz: "papas-cupcakeria", live: "moon-skies-stars/ec2v.png", cats: ["Simulation"] },
+    { name: "Papa's Donuteria", img: "c-papas-donuteria", url: "", gz: "papas-donuteria", live: "light-bulb-socks2/Gsqp.png", cats: ["Simulation"] },
+    { name: "Papa's Freezeria", img: "c-papas-freezeria", url: "", gz: "papas-freezeria", live: "kingsolarsystem/tFdO.png", cats: ["Simulation"] },
+    { name: "Papa's Hot Doggeria", img: "c-papas-hot-doggeria", url: "", gz: "papas-hot-doggeria", live: "moon-skies-galaxy/3h1f.png", cats: ["Simulation"] },
+    { name: "Papa's Pancakeria", img: "c-papas-pancakeria", url: "", gz: "papas-pancakeria", live: "kingsolarsystem/K7SA.png", cats: ["Simulation"] },
+    { name: "Papa's Pastaria", img: "c-papas-pastaria", url: "", gz: "papas-pastaria", live: "mountain-skateboard/uNWq.png", cats: ["Simulation"] },
+    { name: "Papa's Pizzeria", img: "c-papas-pizzeria", url: "", gz: "papas-pizzeria", live: "pepper-green4/4IG7.png", cats: ["Simulation"] },
+    { name: "Papa's Scooperia", img: "c-papas-scooperia", url: "", gz: "papas-scooperia", live: "umbrella-rain-wind/uZ8o.png", cats: ["Simulation"] },
+    { name: "Papa's Sushiria", img: "c-papas-sushiria", url: "", gz: "papas-sushiria", live: "rock-stone-glass2/w0kT.png", cats: ["Simulation"] },
+    { name: "Papa's Taco Mia", img: "c-papas-taco-mia", url: "", gz: "papas-taco-mia", live: "birds-nice3/2wz6.png", cats: ["Simulation"] },
+    { name: "Papa's Wingeria", img: "c-papas-wingeria", url: "", gz: "papas-wingeria", live: "potato-spaceship/owPG.png", cats: ["Simulation"] },
     { name: "Parking Fury", img: "c-parking-fury", url: "", gz: "parking-fury", live: "earth-spaceship/M1hH.png", cats: ["Racing"] },
     { name: "Parking Fury 2", img: "c-parking-fury-2", url: "", gz: "parking-fury-2", live: "baseball-garden2/GZQZ.png", cats: ["Racing"] },
     { name: "Parking Fury 3", img: "c-parking-fury-3", url: "", gz: "parking-fury-3", live: "baseball-garden/fTzE.png", cats: ["Racing"] },
-    { name: "Pico's School", img: "c-picos-school", url: "", gz: "picos-school", live: "sunny-apples/HWnQ.png", cats: ["Arcade"] },
+    { name: "Pico's School", img: "c-picos-school", url: "", gz: "picos-school", live: "sunny-apples/HWnQ.png", cats: ["Action"] },
     { name: "Ping Pong Chaos", img: "c-ping-pong-chaos", url: "", gz: "ping-pong-chaos", live: "camping-sunset/DS4E.png", cats: ["Sports"] },
     { name: "Pixel Speedrun", img: "c-pixel-speedrun", url: "", gz: "pixel-speedrun", live: "crown-snakes/SHn3.png", cats: ["Platformer"] },
-    { name: "Plants vs Zombies", img: "c-plants-vs-zombies", url: "", gz: "plants-vs-zombies", live: "phone-mice-tv/NbA9.png", cats: ["Arcade"] },
-    { name: "Plonky", img: "c-plonky", url: "", gz: "plonky", live: "earth-spaceship/b61k.png", cats: ["Arcade"] },
+    { name: "Plants vs Zombies", img: "c-plants-vs-zombies", url: "", gz: "plants-vs-zombies", live: "phone-mice-tv/NbA9.png", cats: ["Strategy"] },
+    { name: "Plonky", img: "c-plonky", url: "", gz: "plonky", live: "earth-spaceship/b61k.png", cats: ["Puzzle"] },
     { name: "Poor Bunny", img: "c-poor-bunny", url: "", gz: "poor-bunny", live: "earth-spaceship/xaID.png", cats: ["Platformer"] },
-    { name: "Pou", img: "c-pou", url: "", gz: "pou", live: "camping-sunset/X8R2.png", cats: ["Arcade"] },
+    { name: "Pou", img: "c-pou", url: "", gz: "pou", live: "camping-sunset/X8R2.png", cats: ["Simulation"] },
     { name: "Ragdoll Archers", img: "c-ragdoll-archers", url: "", gz: "ragdoll-archers", live: "pepper-green4/kWNk.png", cats: ["Shooter"] },
     { name: "Ragdoll Soccer", img: "c-ragdoll-soccer", url: "", gz: "ragdoll-soccer", live: "light-bulb-socks2/gWkN.png", cats: ["Sports"] },
     { name: "Red Ball 4 Vol 1", img: "c-red-ball-4-vol-1", url: "", gz: "red-ball-4-vol-1", live: "moon-skies-stars/GRUz.png", cats: ["Platformer"] },
     { name: "Red Ball 4 Vol 2", img: "c-red-ball-4-vol-2", url: "", gz: "red-ball-4-vol-2", live: "tomato-for-rain/hBn6.png", cats: ["Platformer"] },
     { name: "Red Ball 4 Vol 3", img: "c-red-ball-4-vol-3", url: "", gz: "red-ball-4-vol-3", live: "saturn-solar-nice/bch3.png", cats: ["Platformer"] },
-    { name: "Retro Bowl", img: "c-retro-bowl", url: "", gz: "retro-bowl", live: "baseball-garden2/Yy0M.png", cats: ["Shooter", "Sports"] },
-    { name: "Retro Bowl College", img: "c-retro-bowl-college", url: "", gz: "retro-bowl-college", live: "baseball-garden/aInO.png", cats: ["Shooter", "Sports"] },
-    { name: "Retro Highway", img: "c-retro-highway", url: "", gz: "retro-highway", live: "alien-planets/qFsj.png", cats: ["Arcade"] },
+    { name: "Retro Bowl", img: "c-retro-bowl", url: "", gz: "retro-bowl", live: "baseball-garden2/Yy0M.png", cats: ["Sports"] },
+    { name: "Retro Bowl College", img: "c-retro-bowl-college", url: "", gz: "retro-bowl-college", live: "baseball-garden/aInO.png", cats: ["Sports"] },
+    { name: "Retro Highway", img: "c-retro-highway", url: "", gz: "retro-highway", live: "alien-planets/qFsj.png", cats: ["Racing"] },
     { name: "Retro Ping Pong", img: "c-retro-ping-pong", url: "", gz: "retro-ping-pong", live: "crown-snakes/D164.png", cats: ["Sports"] },
     { name: "Riddle School", img: "c-riddle-school", url: "", gz: "riddle-school", live: "baseball-garden2/naCJ.png", cats: ["Puzzle"] },
     { name: "Riddle School 2", img: "c-riddle-school-2", url: "", gz: "riddle-school-2", live: "baseball-garden/yJdQ.png", cats: ["Puzzle"] },
@@ -881,19 +936,19 @@
     { name: "Riddle School 5", img: "c-riddle-school-5", url: "", gz: "riddle-school-5", live: "lemon-building/Z6Xd.png", cats: ["Puzzle"] },
     { name: "Riddle Transfer", img: "c-riddle-transfer", url: "", gz: "riddle-transfer", live: "rock-stone-glass2/ddCf.png", cats: ["Puzzle"] },
     { name: "Riddle Transfer 2", img: "c-riddle-transfer-2", url: "", gz: "riddle-transfer-2", live: "rainwind-snow/q1re.png", cats: ["Puzzle"] },
-    { name: "Rocket Soccer Derby", img: "c-rocket-soccer-derby", url: "", gz: "rocket-soccer-derby", live: "superoceanlava/A6JU.png", cats: ["Racing", "Sports"] },
+    { name: "Rocket Soccer Derby", img: "c-rocket-soccer-derby", url: "", gz: "rocket-soccer-derby", live: "superoceanlava/A6JU.png", cats: ["Sports", "Racing"] },
     { name: "Rooftop Snipers", img: "c-rooftop-snipers", url: "", gz: "rooftop-snipers", live: "kingsolarsystem/ZZNJ.png", cats: ["Shooter"] },
     { name: "Run", img: "c-run", url: "", gz: "run", live: "sunny-apples/kIKt.png", cats: ["Platformer"] },
     { name: "Run 2", img: "c-run-2", url: "", gz: "run-2", live: "baseball-garden2/LnUI.png", cats: ["Platformer"] },
     { name: "Run 3", img: "c-run-3", url: "", gz: "run-3", live: "potato-spaceship/JvYe.png", cats: ["Platformer"] },
-    { name: "Sand Game", img: "c-sand-game", url: "", gz: "sand-game", live: "crown-snakes/xe3U.png", cats: ["Arcade"] },
-    { name: "Short Life", img: "c-short-life", url: "", gz: "short-life", live: "grass-and-football/9fjo.png", cats: ["Arcade"] },
+    { name: "Sand Game", img: "c-sand-game", url: "", gz: "sand-game", live: "crown-snakes/xe3U.png", cats: ["Sandbox"] },
+    { name: "Short Life", img: "c-short-life", url: "", gz: "short-life", live: "grass-and-football/9fjo.png", cats: ["Platformer"] },
     { name: "Six Cats Under", img: "c-six-cats-under", url: "", gz: "six-cats-under", live: "mountain-skateboard/c4IT.png", cats: ["Puzzle"] },
     { name: "Slope", img: "c-slope", url: "", gz: "slope", live: "tomato-for-rain/MJ7v.png", cats: ["Platformer"] },
     { name: "Slope 2 Player", img: "c-slope-2-player", url: "", gz: "slope-2-player", live: "pepper-green4/8DH4.png", cats: ["Platformer"] },
     { name: "Slope 3", img: "c-slope-3", url: "", gz: "slope-3", live: "superoceanwater/Jsgx.png", cats: ["Platformer"] },
-    { name: "SM 63", img: "c-sm-63", url: "", gz: "sm-63", live: "rock-stone-glass2/F7Y0.png", cats: ["Arcade"] },
-    { name: "SM 64", img: "c-sm-64", url: "", gz: "sm-64", live: "baseball-garden/kFMn.png", cats: ["Arcade"] },
+    { name: "SM 63", img: "c-sm-63", url: "", gz: "sm-63", live: "rock-stone-glass2/F7Y0.png", cats: ["Platformer"] },
+    { name: "SM 64", img: "c-sm-64", url: "", gz: "sm-64", live: "baseball-garden/kFMn.png", cats: ["Platformer"] },
     { name: "Snail Bob", img: "c-snail-bob", url: "", gz: "snail-bob", live: "birds-ok9/1Pu7.png", cats: ["Platformer"] },
     { name: "Snail Bob 2", img: "c-snail-bob-2", url: "", gz: "snail-bob-2", live: "kingsolarsystem/EEYC.png", cats: ["Platformer"] },
     { name: "Snail Bob 3", img: "c-snail-bob-3", url: "", gz: "snail-bob-3", live: "potato-spaceship/QJV4.png", cats: ["Platformer"] },
@@ -909,39 +964,39 @@
     { name: "Space Is Key", img: "c-space-is-key", url: "", gz: "space-is-key", live: "baseball-garden/1IGu.png", cats: ["Platformer"] },
     { name: "Space Is Key 2", img: "c-space-is-key-2", url: "", gz: "space-is-key-2", live: "pepperpurple/sJpn.png", cats: ["Platformer"] },
     { name: "Space Waves", img: "c-space-waves", url: "", gz: "space-waves", live: "kingsolarsystem/vgty.png", cats: ["Platformer"] },
-    { name: "Spacebar Clicker", img: "c-spacebar-clicker", url: "", gz: "spacebar-clicker", live: "crown-snakes/EXCK.png", cats: ["Clicker", "Platformer"] },
+    { name: "Spacebar Clicker", img: "c-spacebar-clicker", url: "", gz: "spacebar-clicker", live: "crown-snakes/EXCK.png", cats: ["Clicker"] },
     { name: "Speed Stars", img: "c-speed-stars", url: "", gz: "speed-stars", live: "phone-mice-tv/0UdT.png", cats: ["Sports"] },
     { name: "Sprunki", img: "c-sprunki", url: "", gz: "sprunki", live: "potato-spaceship/MGdi.png", cats: ["Platformer"] },
     { name: "Stacktris", img: "c-stacktris", url: "", gz: "stacktris", live: "crown-snakes/CpvQ.png", cats: ["Puzzle"] },
-    { name: "State.io", img: "c-state-io", url: "", gz: "state-io", live: "alien-planets/j69j.png", cats: ["Multiplayer"] },
-    { name: "Stealing the Diamond", img: "c-stealing-the-diamond", url: "", gz: "stealing-the-diamond", live: "lemon-building/z91V.png", cats: ["Arcade"] },
+    { name: "State.io", img: "c-state-io", url: "", gz: "state-io", live: "alien-planets/j69j.png", cats: ["Strategy", "Multiplayer"] },
+    { name: "Stealing the Diamond", img: "c-stealing-the-diamond", url: "", gz: "stealing-the-diamond", live: "lemon-building/z91V.png", cats: ["Puzzle", "Action"] },
     { name: "Stick Archers Battle", img: "c-stick-archers-battle", url: "", gz: "stick-archers-battle", live: "alien-planets/PBM3.png", cats: ["Shooter"] },
-    { name: "Stick Fighter", img: "c-stick-fighter", url: "", gz: "stick-fighter", live: "earth-spaceship/ZLkf.png", cats: ["Arcade"] },
+    { name: "Stick Fighter", img: "c-stick-fighter", url: "", gz: "stick-fighter", live: "earth-spaceship/ZLkf.png", cats: ["Fighting", "Action"] },
     { name: "Stickman Hook", img: "c-stickman-hook", url: "", gz: "stickman-hook", live: "alien-planets/sqGn.png", cats: ["Platformer"] },
     { name: "Super Bike the Champion", img: "c-super-bike-the-champion", url: "", gz: "super-bike-the-champion", live: "sea-creature-sponge/IF7X.png", cats: ["Racing"] },
     { name: "Super Liquid Soccer", img: "c-super-liquid-soccer", url: "", gz: "super-liquid-soccer", live: "saturn-solar-nice/TmeW.png", cats: ["Sports"] },
     { name: "Super Star Car", img: "c-super-star-car", url: "", gz: "super-star-car", live: "trumpet-and-lights/T6Jy.png", cats: ["Racing"] },
     { name: "Superhot", img: "c-superhot", url: "", gz: "superhot", live: "build-create-energy/jsBq.png", cats: ["Shooter"] },
     { name: "Table Tennis World Tour", img: "c-table-tennis-world-tour", url: "", gz: "table-tennis-world-tour", live: "alien-planets/Rm8s.png", cats: ["Sports"] },
-    { name: "Tag", img: "c-tag", url: "", gz: "tag", live: "alien-planets/iJZV.png", cats: ["Arcade"] },
-    { name: "Tanuki Sunset", img: "c-tanuki-sunset", url: "", gz: "tanuki-sunset", live: "superoceanlava/g9Ni.png", cats: ["Arcade"] },
+    { name: "Tag", img: "c-tag", url: "", gz: "tag", live: "alien-planets/iJZV.png", cats: ["Action"] },
+    { name: "Tanuki Sunset", img: "c-tanuki-sunset", url: "", gz: "tanuki-sunset", live: "superoceanlava/g9Ni.png", cats: ["Sports"] },
     { name: "Tap Road", img: "c-tap-road", url: "", gz: "tap-road", live: "cookies-donuts-ok2/LTkJ.png", cats: ["Racing"] },
-    { name: "Temple of Boom", img: "c-temple-of-boom", url: "", gz: "temple-of-boom", live: "alien-planets/kYQO.png", cats: ["Arcade"] },
+    { name: "Temple of Boom", img: "c-temple-of-boom", url: "", gz: "temple-of-boom", live: "alien-planets/kYQO.png", cats: ["Action"] },
     { name: "Temple Run 2", img: "c-temple-run-2", url: "", gz: "temple-run-2", live: "kingsolarsystem/RUSQ.png", cats: ["Platformer"] },
-    { name: "Territorial.io", img: "c-territorial-io", url: "", gz: "territorial-io", live: "crown-snakes/mCQ1.png", cats: ["Multiplayer"] },
+    { name: "Territorial.io", img: "c-territorial-io", url: "", gz: "territorial-io", live: "crown-snakes/mCQ1.png", cats: ["Strategy", "Multiplayer"] },
     { name: "Tetrominoes", img: "c-tetrominoes", url: "", gz: "tetrominoes", live: "crown-snakes/6oY4.png", cats: ["Puzzle"] },
     { name: "The Impossible Quiz", img: "c-the-impossible-quiz", url: "", gz: "the-impossible-quiz", live: "potato-spaceship/kpcJ.png", cats: ["Puzzle"] },
     { name: "The Impossible Quiz 2", img: "c-the-impossible-quiz-2", url: "", gz: "the-impossible-quiz-2", live: "keyboard-mouse-screen/3VlV.png", cats: ["Puzzle"] },
-    { name: "There Is No G", img: "c-there-is-no-g", url: "", gz: "there-is-no-g", live: "earth-spaceship/hEbO.png", cats: ["Arcade"] },
+    { name: "There Is No G", img: "c-there-is-no-g", url: "", gz: "there-is-no-g", live: "earth-spaceship/hEbO.png", cats: ["Platformer"] },
     { name: "This Is the Only Level", img: "c-this-is-the-only-level", url: "", gz: "this-is-the-only-level", live: "baseball-garden/nLnP.png", cats: ["Platformer"] },
     { name: "This Is the Only Level Too", img: "c-this-is-the-only-level-too", url: "", gz: "this-is-the-only-level-too", live: "sunny-apples/x8RZ.png", cats: ["Platformer"] },
     { name: "Time Shooter 3", img: "c-time-shooter-3", url: "", gz: "time-shooter-3", live: "camping-sunset/tOKn.png", cats: ["Shooter"] },
-    { name: "Tomb of the Mask", img: "c-tomb-of-the-mask", url: "", gz: "tomb-of-the-mask", live: "lemon-building/DAVX.png", cats: ["Arcade"] },
+    { name: "Tomb of the Mask", img: "c-tomb-of-the-mask", url: "", gz: "tomb-of-the-mask", live: "lemon-building/DAVX.png", cats: ["Platformer"] },
     { name: "Trap the Cat", img: "c-trap-the-cat", url: "", gz: "trap-the-cat", live: "crown-snakes/KBu9.png", cats: ["Puzzle"] },
     { name: "Trivia Crack", img: "c-trivia-crack", url: "", gz: "trivia-crack", live: "alien-planets/meF4.png", cats: ["Puzzle"] },
     { name: "Tube Jumpers", img: "c-tube-jumpers", url: "", gz: "tube-jumpers", live: "pepper-green4/RX1C.png", cats: ["Platformer"] },
-    { name: "Tunnel Rush", img: "c-tunnel-rush", url: "", gz: "tunnel-rush", live: "tomato-for-potato/xeby.png", cats: ["Arcade"] },
-    { name: "Unicycle Hero", img: "c-unicycle-hero", url: "", gz: "unicycle-hero", live: "alien-planets/oJRu.png", cats: ["Arcade"] },
+    { name: "Tunnel Rush", img: "c-tunnel-rush", url: "", gz: "tunnel-rush", live: "tomato-for-potato/xeby.png", cats: ["Platformer"] },
+    { name: "Unicycle Hero", img: "c-unicycle-hero", url: "", gz: "unicycle-hero", live: "alien-planets/oJRu.png", cats: ["Racing"] },
     { name: "Vex 4", img: "c-vex-4", url: "", gz: "vex-4", live: "saturn-solar-nice/3yQR.png", cats: ["Platformer"] },
     { name: "Vex 5", img: "c-vex-5", url: "", gz: "vex-5", live: "tomato-for-rain/QRAJ.png", cats: ["Platformer"] },
     { name: "Vex 6", img: "c-vex-6", url: "", gz: "vex-6", live: "pepper-green4/TE1w.png", cats: ["Platformer"] },
@@ -950,9 +1005,9 @@
     { name: "Vex X3M", img: "c-vex-x3m", url: "", gz: "vex-x3m", live: "pepper-green4/9BvI.png", cats: ["Platformer"] },
     { name: "Vex X3M 2", img: "c-vex-x3m-2", url: "", gz: "vex-x3m-2", live: "birds-nice3/RpKl.png", cats: ["Platformer"] },
     { name: "Volley Random", img: "c-volley-random", url: "", gz: "volley-random", live: "crown-snakes/5m19.png", cats: ["Sports"] },
-    { name: "War the Knights", img: "c-war-the-knights", url: "", gz: "war-the-knights", live: "umbrella-rain-snow/cP37.png", cats: ["Shooter"] },
-    { name: "We Become What We Behold", img: "c-we-become-what-we-behold", url: "", gz: "we-become-what-we-behold", live: "baseball-garden2/Ic2c.png", cats: ["Arcade"] },
-    { name: "Wheelie Bike", img: "c-wheelie-bike", url: "", gz: "wheelie-bike", live: "crown-snakes/V9qq.png", cats: ["Racing", "Platformer"] },
+    { name: "War the Knights", img: "c-war-the-knights", url: "", gz: "war-the-knights", live: "umbrella-rain-snow/cP37.png", cats: ["Strategy"] },
+    { name: "We Become What We Behold", img: "c-we-become-what-we-behold", url: "", gz: "we-become-what-we-behold", live: "baseball-garden2/Ic2c.png", cats: ["Simulation"] },
+    { name: "Wheelie Bike", img: "c-wheelie-bike", url: "", gz: "wheelie-bike", live: "crown-snakes/V9qq.png", cats: ["Racing"] },
     { name: "Wheely", img: "c-wheely", url: "", gz: "wheely", live: "birds-nice3/2kXu.png", cats: ["Racing"] },
     { name: "Wheely 2", img: "c-wheely-2", url: "", gz: "wheely-2", live: "moon-skies-galaxy/vfDJ.png", cats: ["Racing"] },
     { name: "Wheely 3", img: "c-wheely-3", url: "", gz: "wheely-3", live: "keyboard-mouse-screen/6dz3.png", cats: ["Racing"] },
@@ -964,9 +1019,9 @@
     { name: "World's Hardest Game", img: "c-worlds-hardest-game", url: "", gz: "worlds-hardest-game", live: "baseball-garden2/m5vB.png", cats: ["Arcade"] },
     { name: "World's Hardest Game 2", img: "c-worlds-hardest-game-2", url: "", gz: "worlds-hardest-game-2", live: "pepperpurple/Xuab.png", cats: ["Arcade"] },
     { name: "World's Hardest Game 3", img: "c-worlds-hardest-game-3", url: "", gz: "worlds-hardest-game-3", live: "sunny-apples/WCuf.png", cats: ["Arcade"] },
-    { name: "Wrestle Bros", img: "c-wrestle-bros", url: "", gz: "wrestle-bros", live: "pepperpurple/1S8S.png", cats: ["Sports"] },
+    { name: "Wrestle Bros", img: "c-wrestle-bros", url: "", gz: "wrestle-bros", live: "pepperpurple/1S8S.png", cats: ["Fighting", "Sports"] },
     { name: "YoHoHo.io", img: "c-yohoho-io", url: "", gz: "yohoho-io", live: "baseball-garden/syJm.png", cats: ["Multiplayer"] },
-    { name: "Zrist", img: "c-zrist", url: "", gz: "zrist", live: "crown-snakes/PD0o.png", cats: ["Arcade"] }
+    { name: "Zrist", img: "c-zrist", url: "", gz: "zrist", live: "crown-snakes/PD0o.png", cats: ["Platformer"] }
   ];
 
   /* Games that live inside this file are turned into a page the first time they're opened. They are shown with srcdoc (not a blob address) so they keep working storage and cookies. */
@@ -993,7 +1048,10 @@
   let favs = load("cw_favs", []);
   let recent = load("cw_recent", []);
   let plays = load("cw_secs", {});   // seconds spent playing each game (only while this tab is visible)
-  const query = "", cat = "All";   // no search or categories any more
+  const query = "";
+  let cat = "All";
+  const CAT_FIX = { Shooting: "Shooter", Runner: "Platformer", Io: "Multiplayer", Idle: "Clicker", Minecraft: "Sandbox", Tanks: "Action", Adventure: "Action", Casual: "Arcade", Word: "Puzzle" };
+  GAMES.forEach(g => { g.cats = [...new Set((g.cats || []).map(c => CAT_FIX[c] || c))]; });
 
   const $ = id => document.getElementById(id);
   const grid = $("grid"), recentEl = $("recent"), recentRow = $("recentRow");
@@ -1031,7 +1089,7 @@
     }
     if (d.low) box.appendChild(add("p", "We couldn't fully confirm the controls for this game. If something here doesn't work, the game's own on-screen prompts are the best guide.", "note"));
   }
-  const PACK_SIZE = {"chatworld-games-29.js": 57530, "chatworld-games-30.js": 15004077, "chatworld-games-31.js": 15004077, "chatworld-games-26.js": 22095996, "chatworld-games-27.js": 22095996, "chatworld-games-28.js": 22095988, "chatworld-games-22.js": 10082856, "chatworld-games-23.js": 22033893, "chatworld-games-24.js": 22033893, "chatworld-games-25.js": 22033889, "chatworld-games-19.js": 20811686, "chatworld-games-20.js": 20811686, "chatworld-games-21.js": 20811686, "chatworld-games-18.js": 2802874, "chatworld-games-17.js": 17372325, "chatworld-games-16.js": 3312448, "chatworld-games-14.js": 18074491, "chatworld-games-15.js": 18074491, "chatworld-games-12.js": 19863252, "chatworld-games-13.js": 19863252, "chatworld-games-1.js": 28303203, "chatworld-games-10.js": 23242937, "chatworld-games-11.js": 30216438, "chatworld-games-2.js": 24394260, "chatworld-games-3.js": 29973333, "chatworld-games-4.js": 20019994, "chatworld-games-5.js": 27610454, "chatworld-games-6.js": 23842653, "chatworld-games-7.js": 26917815, "chatworld-games-8.js": 29045832, "chatworld-games-9.js": 13841740};   // bytes, used for the download percentage
+  const PACK_SIZE = {"chatworld-games-33.js": 25912385, "chatworld-games-34.js": 25912385, "chatworld-games-35.js": 25912377, "chatworld-games-32.js": 18351556, "chatworld-games-29.js": 57530, "chatworld-games-30.js": 15004077, "chatworld-games-31.js": 15004077, "chatworld-games-26.js": 22095996, "chatworld-games-27.js": 22095996, "chatworld-games-28.js": 22095988, "chatworld-games-22.js": 10082856, "chatworld-games-23.js": 22033893, "chatworld-games-24.js": 22033893, "chatworld-games-25.js": 22033889, "chatworld-games-19.js": 20811686, "chatworld-games-20.js": 20811686, "chatworld-games-21.js": 20811686, "chatworld-games-18.js": 2802874, "chatworld-games-17.js": 17372325, "chatworld-games-16.js": 3312448, "chatworld-games-14.js": 18074491, "chatworld-games-15.js": 18074491, "chatworld-games-12.js": 19863252, "chatworld-games-13.js": 19863252, "chatworld-games-1.js": 28303203, "chatworld-games-10.js": 23242937, "chatworld-games-11.js": 30216438, "chatworld-games-2.js": 24394260, "chatworld-games-3.js": 29973333, "chatworld-games-4.js": 20019994, "chatworld-games-5.js": 27610454, "chatworld-games-6.js": 23842653, "chatworld-games-7.js": 26917815, "chatworld-games-8.js": 29045832, "chatworld-games-9.js": 13841740};   // bytes, used for the download percentage
   const loaderEl = $("loader"), loaderFill = $("loaderFill"), loaderText = $("loaderText"), loaderName = $("loaderName");
   let loaderTimer = 0;
   /* Loading bar over the player. pct = null means "working, no percentage" (a sliding bar). */
@@ -1231,7 +1289,7 @@
     return "<script>(function(){var w=window,S=w.__cw={f:" + slowF + "};var oRAF=w.requestAnimationFrame.bind(w),oST=w.setTimeout.bind(w),oCT=w.clearTimeout.bind(w),oSI=w.setInterval.bind(w),oCI=w.clearInterval.bind(w),pn=performance.now.bind(performance),dn=Date.now;" +
       "var t0=pn(),d0=dn(),vt=0,last=t0;function adv(){var r=pn();vt+=(r-last)*S.f;last=r;return vt;}" +
       "performance.now=function(){return t0+adv();};Date.now=function(){return d0+adv();};" +
-      "var q=[],ids=0,acc=0,run=false;function loop(){oRAF(function(){acc+=Math.min(1,S.f);if(acc>=0.999){acc-=1;var cbs=q;q=[];var t=t0+adv();for(var i=0;i<cbs.length;i++){if(!cbs[i].c){try{cbs[i].cb(t);}catch(e){oST(function(){throw e;},0);}}}}loop();});}" +
+      "var q=[],ids=0,acc=0,run=false;function loop(){oRAF(function(){acc+=S.f;var n=0;while(acc>=0.999&&n<8){acc-=1;n++;}if(acc>1)acc=1;if(n){var a=vt,b=adv();for(var p=1;p<=n;p++){var cbs=q;q=[];var t=t0+a+(b-a)*p/n;for(var i=0;i<cbs.length;i++){if(!cbs[i].c){try{cbs[i].cb(t);}catch(e){oST(function(){throw e;},0);}}}}}loop();});}" +
       "w.requestAnimationFrame=function(cb){if(!run){run=true;loop();}var o={id:++ids,cb:cb,c:false};q.push(o);return o.id;};" +
       "w.cancelAnimationFrame=function(id){for(var i=0;i<q.length;i++){if(q[i].id===id){q[i].c=true;}}};" +
       "w.setTimeout=function(fn,d){var a=[].slice.call(arguments,2);if(typeof fn!=='function')return oST(fn,d);return oST(function(){fn.apply(null,a);},(d||0)/Math.max(S.f,0.05));};" +
@@ -1248,15 +1306,24 @@
   function updateSlowBtn() {
     const can = !!(current && current.doc);
     slowBtn.disabled = !!current && !can;
+    if (current && !can) { try { spStrip.classList.add("hidden"); } catch (e) {} }
     slowBtn.innerHTML = slowF === 1 ? "1&times;" : (slowF + "&times;");
     slowBtn.classList.toggle("on", slowF !== 1);
-    slowBtn.title = !current || can ? (slowF === 1 ? "Game speed: normal. Click for slow mode" : "Slow mode: " + slowF + "\u00d7 speed. Click to change") : "Slow mode is not available for this game";
+    slowBtn.title = !current || can ? (slowF === 1 ? "Game speed: normal. Click to change the speed" : "Game speed: " + slowF + "\u00d7. Click to change") : "Speed control is not available for this game";
+  }
+  const spStrip = $("spStrip"), spRange = $("spRange"), spVal = $("spVal");
+  function applySpeed(f) {
+    slowF = f;
+    try { const c = pFrame.contentWindow && pFrame.contentWindow.__cw; if (c) c.f = slowF; } catch (e) {}
+    spRange.value = f; spVal.innerHTML = f + "&times;";
+    updateSlowBtn();
   }
   slowBtn.addEventListener("click", () => {
-    slowF = SLOWS[(SLOWS.indexOf(slowF) + 1) % SLOWS.length];
-    try { const c = pFrame.contentWindow && pFrame.contentWindow.__cw; if (c) c.f = slowF; } catch (e) {}
-    updateSlowBtn();
+    const open = spStrip.classList.contains("hidden");
+    spStrip.classList.toggle("hidden", !open);
   });
+  spRange.addEventListener("input", () => applySpeed(Number(spRange.value)));
+  $("spReset").addEventListener("click", () => applySpeed(1));
 
   function showStage(g) {
     const prev = current;
@@ -1295,7 +1362,7 @@
       pStatus.textContent = "loading...";
       loadUI(g, null, "Loading...");
       clearTimeout(loaderTimer); loaderTimer = setTimeout(hideLoader, 25000);
-      slowF = 1;   // slow mode starts off for each game you open
+      slowF = 1; spRange.value = 1; spVal.innerHTML = "1&times;";   // speed starts at normal for each game you open
       if (g.doc) { pFrame.removeAttribute("src"); pFrame.srcdoc = withSlow(g.doc); }
       else { pFrame.removeAttribute("srcdoc"); pFrame.src = g.url; }
       loadedUrl = g.name;
@@ -1323,7 +1390,7 @@
     hideLoader();
     freeGame(prev, null);
     stage.classList.add("hidden");
-    slowF = 1; updateSlowBtn(); acStop("Stopped."); acStrip.classList.add("hidden"); acBtn.setAttribute("aria-expanded", "false");
+    applySpeed(1); spStrip.classList.add("hidden"); hkStop(); hkStrip.classList.add("hidden"); mcStopRec(); mcStopPlay(); mcStrip.classList.add("hidden"); acStop("Stopped."); acStrip.classList.add("hidden"); acBtn.setAttribute("aria-expanded", "false");
     setFull(false);
     wrapEl.classList.remove("playing");
     setHash("");
@@ -1332,7 +1399,14 @@
   pFrame.addEventListener("load", () => {
     if (loadedUrl) { pStatus.textContent = ""; hideLoader(); }
     // remember where your mouse is over the game, so the autoclicker clicks there
-    try { const d = pFrame.contentDocument; if (d && d.addEventListener) d.addEventListener("mousemove", e => { acPt.x = e.clientX; acPt.y = e.clientY; acPt.set = true; }, true); } catch (e) {}
+    try { const d = pFrame.contentDocument; if (d && d.addEventListener) {
+      d.addEventListener("mousedown", e => { if (e.isTrusted) { acPt.x = e.clientX; acPt.y = e.clientY; acPt.set = true; } }, true);
+      d.addEventListener("mousemove", e => {
+        if (!e.isTrusted) return;
+        const de = d.documentElement, m = 40;   // ignore the edges, so leaving the game toward the buttons does not become the click spot
+        if (e.clientX > m && e.clientY > m && e.clientX < de.clientWidth - m && e.clientY < de.clientHeight - m) { acPt.x = e.clientX; acPt.y = e.clientY; acPt.set = true; }
+      }, true);
+    } } catch (e) {}
   });
 
   /* ---------- autoclicker ---------- */
@@ -1356,16 +1430,190 @@
     const w = t.d.defaultView; if (!w) return;
     const P = w.PointerEvent || w.MouseEvent, M = w.MouseEvent;
     const mk = (C, type, buttons) => new C(type, { bubbles: true, cancelable: true, view: w, clientX: t.cx, clientY: t.cy, screenX: t.cx, screenY: t.cy, button: 0, buttons, pointerId: 1, pointerType: "mouse", isPrimary: true, detail: 1 });
+    t.el.dispatchEvent(mk(P, "pointermove", 0)); t.el.dispatchEvent(mk(M, "mousemove", 0));
     for (let i = 0; i < n; i++) {
       t.el.dispatchEvent(mk(P, "pointerdown", 1)); t.el.dispatchEvent(mk(M, "mousedown", 1));
       t.el.dispatchEvent(mk(P, "pointerup", 0));   t.el.dispatchEvent(mk(M, "mouseup", 0));
       t.el.dispatchEvent(mk(M, "click", 0));
     }
   }
+  /* ---------- keyboard helpers (hold a key, autoclick a key) ---------- */
+  let acMode = load("cw_acmode", "mouse") === "key" ? "key" : "mouse";
+  let acKey = load("cw_ackey", null), hkKey = load("cw_hkkey", null);
+  const acMode$ = $("acMode"), acKeyBtn = $("acKeyBtn");
+  const keyName = k => !k ? "Choose key" : "Key: " + (k.key === " " ? "Space" : k.key.length === 1 ? k.key.toUpperCase() : k.key);
+  function keyEvt(w, type, k, repeat) {
+    const e = new w.KeyboardEvent(type, { key: k.key, code: k.code, bubbles: true, cancelable: true, repeat: !!repeat, view: w });
+    try { Object.defineProperty(e, "keyCode", { get: () => k.keyCode }); Object.defineProperty(e, "which", { get: () => k.keyCode }); } catch (er) {}
+    return e;
+  }
+  function keyTarget(doc) {
+    let d = doc, el = d.activeElement;
+    while (el && el.tagName === "IFRAME") { let inner = null; try { inner = el.contentDocument; } catch (e) {} if (!inner) break; d = inner; el = d.activeElement; }
+    return { d, el: (el && el !== d.body && el !== d.documentElement) ? el : (d.querySelector("canvas") || d.body) };
+  }
+  function sendKey(doc, k, type, repeat) {
+    const t = keyTarget(doc), w = t.d.defaultView; if (!w || !t.el) return;
+    t.el.dispatchEvent(keyEvt(w, type, k, repeat));
+  }
+  function acKeys(doc, n) {
+    const t = keyTarget(doc), w = t.d.defaultView; if (!w || !t.el) return;
+    for (let i = 0; i < n; i++) { t.el.dispatchEvent(keyEvt(w, "keydown", acKey, false)); t.el.dispatchEvent(keyEvt(w, "keyup", acKey, false)); }
+  }
+  /* click a "Choose key" button, then press any key (Escape cancels) */
+  function chooseKey(btn, onPick) {
+    const old = btn.textContent; btn.textContent = "Press a key..."; btn.classList.add("listening");
+    const done = () => { window.removeEventListener("keydown", on, true); btn.classList.remove("listening"); };
+    const on = e => {
+      e.preventDefault(); e.stopPropagation();
+      if (["Shift", "Control", "Alt", "Meta"].includes(e.key) && !e.repeat) { /* a lone modifier is fine to pick */ }
+      done();
+      if (e.key === "Escape") { btn.textContent = old; return; }
+      onPick({ key: e.key, code: e.code, keyCode: e.keyCode });
+    };
+    window.addEventListener("keydown", on, true);
+  }
+  const hkStrip = $("hkStrip"), hkBtn = $("btnHold"), hkKeyBtn = $("hkKeyBtn"), hkGo = $("hkGo"), hkRead = $("hkRead");
+  let hkOn = false, hkTimer = 0;
+  hkKeyBtn.textContent = keyName(hkKey);
+  function hkDoc() { try { return pFrame.contentDocument; } catch (e) { return null; } }
+  function hkStop(msg) {
+    if (hkOn) { const d = hkDoc(); if (d && hkKey) { try { sendKey(d, hkKey, "keyup", false); } catch (e) {} } }
+    hkOn = false; clearInterval(hkTimer); hkTimer = 0;
+    hkGo.textContent = "Hold"; hkGo.classList.remove("stop"); hkBtn.classList.remove("on");
+    if (msg) hkRead.textContent = msg;
+  }
+  function hkStart() {
+    if (!hkKey) { hkRead.textContent = 'Click "Choose key" and press a key first.'; return; }
+    const d = hkDoc(); if (!d || !current || !current.doc) return;
+    try { pFrame.focus(); } catch (e) {}
+    hkOn = true; sendKey(d, hkKey, "keydown", false);
+    hkTimer = setInterval(() => { const dd = hkDoc(); if (!dd) { hkStop("Stopped."); return; } sendKey(dd, hkKey, "keydown", true); }, 33);
+    hkGo.textContent = "Release"; hkGo.classList.add("stop"); hkBtn.classList.add("on");
+    hkRead.textContent = "Holding " + keyName(hkKey).replace("Key: ", "") + " until you press Release.";
+  }
+  hkGo.addEventListener("click", () => hkOn ? hkStop("Released.") : hkStart());
+  hkKeyBtn.addEventListener("click", () => { if (hkOn) hkStop("Released."); chooseKey(hkKeyBtn, k => { hkKey = k; save("cw_hkkey", k); hkKeyBtn.textContent = keyName(k); hkRead.textContent = "Now press Hold."; }); });
+  hkBtn.addEventListener("click", () => { const open = hkStrip.classList.contains("hidden"); hkStrip.classList.toggle("hidden", !open); hkBtn.setAttribute("aria-expanded", open ? "true" : "false"); });
+  function syncAcMode() { acMode$.value = acMode; acKeyBtn.classList.toggle("hidden", acMode !== "key"); $("acPick").classList.toggle("hidden", acMode === "key"); acKeyBtn.textContent = keyName(acKey); }
+  acMode$.addEventListener("change", () => { acMode = acMode$.value === "key" ? "key" : "mouse"; save("cw_acmode", acMode); if (acOn) acStop(); syncAcMode(); acRead.textContent = acMode === "key" ? 'Click "Choose key", then Start.' : "Clicks wherever your mouse is over the game."; });
+  acKeyBtn.addEventListener("click", () => { if (acOn) acStop(); chooseKey(acKeyBtn, k => { acKey = k; save("cw_ackey", k); acKeyBtn.textContent = keyName(k); }); });
+  syncAcMode();
+
+  /* ---------- macro recorder: record your clicks and keys in a game, then play them back ---------- */
+  const mcStrip = $("mcStrip"), mcBtn = $("btnMacro"), mcRec = $("mcRec"), mcPlay = $("mcPlay"), mcLoop = $("mcLoop"), mcClear = $("mcClear"), mcRead = $("mcRead");
+  const MC_MAX = 20000;
+  let mcRecording = false, mcPlaying = false, mcEv = [], mcT0 = 0, mcLastMove = 0, mcTimer = 0, mcIdx = 0, mcBase = 0, mcDoc = null;
+  const mcDownKeys = new Map(), mcDownBtn = new Set();
+  const mcAll = () => load("cw_macros", {});
+  const mcName = () => current ? current.name : "";
+  function mcLoad() { const m = mcAll()[mcName()]; mcEv = m && Array.isArray(m) ? m : []; mcUI(); }
+  function mcSave() { const all = mcAll(); if (mcEv.length) all[mcName()] = mcEv; else delete all[mcName()]; try { save("cw_macros", all); } catch (e) {} }
+  function mcUI() {
+    mcRec.textContent = mcRecording ? "\u25A0 Stop recording" : "\u25CF Record"; mcRec.classList.toggle("rec", mcRecording);
+    mcPlay.textContent = mcPlaying ? "Stop" : "Play"; mcPlay.classList.toggle("stop", mcPlaying);
+    mcPlay.disabled = mcRecording || (!mcPlaying && !mcEv.length); mcClear.disabled = mcRecording || mcPlaying || !mcEv.length;
+    mcBtn.classList.toggle("on", mcRecording || mcPlaying);
+  }
+  const mcRec_ = e => {
+    if (!e.isTrusted || !mcRecording) return;
+    const t = Math.round(performance.now() - mcT0), ty = e.type;
+    if (mcEv.length >= MC_MAX) { mcStopRec("Recording is full (" + MC_MAX.toLocaleString() + " steps)."); return; }
+    if (ty === "mousemove") { if (t - mcLastMove < 30) return; mcLastMove = t; mcEv.push({ t, k: "mm", x: Math.round(e.clientX), y: Math.round(e.clientY) }); }
+    else if (ty === "mousedown" || ty === "mouseup") mcEv.push({ t, k: ty === "mousedown" ? "md" : "mu", x: Math.round(e.clientX), y: Math.round(e.clientY), b: e.button });
+    else if (ty === "keydown" || ty === "keyup") { if (e.repeat) return; mcEv.push({ t, k: ty === "keydown" ? "kd" : "ku", key: e.key, code: e.code, kc: e.keyCode }); }
+    mcRead.textContent = "Recording... " + mcEv.length + " steps";
+  };
+  const MC_TYPES = ["mousemove", "mousedown", "mouseup", "keydown", "keyup"];
+  function mcStartRec() {
+    if (mcPlaying) mcStopPlay();
+    const d = hkDoc(); if (!d || !current || !current.doc) return;
+    mcDoc = d; mcEv = []; mcRecording = true; mcT0 = performance.now(); mcLastMove = -100;
+    MC_TYPES.forEach(t => d.addEventListener(t, mcRec_, true));
+    try { pFrame.focus(); } catch (e) {}
+    mcRead.textContent = "Recording... now play in the game. Click Stop recording when done."; mcUI();
+  }
+  function mcStopRec(msg) {
+    if (!mcRecording) return;
+    mcRecording = false;
+    try { MC_TYPES.forEach(t => mcDoc.removeEventListener(t, mcRec_, true)); } catch (e) {}
+    mcDoc = null;
+    // release anything still held at the end
+    const down = new Map(), btns = new Set(); const end = mcEv.length ? mcEv[mcEv.length - 1].t + 30 : 0;
+    mcEv.forEach(v => { if (v.k === "kd") down.set(v.code, v); else if (v.k === "ku") down.delete(v.code); else if (v.k === "md") btns.add(v.b); else if (v.k === "mu") btns.delete(v.b); });
+    const lastPos = mcEv.filter(v => v.x != null).pop() || { x: 0, y: 0 };
+    down.forEach(v => mcEv.push({ t: end, k: "ku", key: v.key, code: v.code, kc: v.kc }));
+    btns.forEach(b => mcEv.push({ t: end, k: "mu", x: lastPos.x, y: lastPos.y, b }));
+    mcSave();
+    mcRead.textContent = msg || (mcEv.length ? "Saved " + mcEv.length + " steps (" + ((mcEv[mcEv.length - 1].t) / 1000).toFixed(1) + " seconds). Click Play." : "Nothing recorded. Click in the game and press keys while recording.");
+    mcUI();
+  }
+  function mcFire(doc, v) {
+    if (v.k === "kd" || v.k === "ku") {
+      const k = { key: v.key, code: v.code, keyCode: v.kc };
+      if (v.k === "kd") mcDownKeys.set(v.code, k); else mcDownKeys.delete(v.code);
+      sendKey(doc, k, v.k === "kd" ? "keydown" : "keyup", false); return;
+    }
+    const t = acFire(doc, v.x, v.y), w = t.d.defaultView; if (!w) return;
+    const P = w.PointerEvent || w.MouseEvent, M = w.MouseEvent;
+    const mask = v.b === 2 ? 2 : v.b === 1 ? 4 : 1;
+    const mk = (C, type, buttons) => new C(type, { bubbles: true, cancelable: true, view: w, clientX: t.cx, clientY: t.cy, screenX: t.cx, screenY: t.cy, button: v.b || 0, buttons, pointerId: 1, pointerType: "mouse", isPrimary: true, detail: 1 });
+    if (v.k === "mm") { t.el.dispatchEvent(mk(P, "pointermove", mcDownBtn.size ? 1 : 0)); t.el.dispatchEvent(mk(M, "mousemove", mcDownBtn.size ? 1 : 0)); }
+    else if (v.k === "md") { mcDownBtn.add(v.b || 0); mcLastPt = { x: v.x, y: v.y }; t.el.dispatchEvent(mk(P, "pointerdown", mask)); t.el.dispatchEvent(mk(M, "mousedown", mask)); }
+    else if (v.k === "mu") { mcDownBtn.delete(v.b || 0); t.el.dispatchEvent(mk(P, "pointerup", 0)); t.el.dispatchEvent(mk(M, "mouseup", 0)); if (!v.b) t.el.dispatchEvent(mk(M, "click", 0)); else if (v.b === 2) t.el.dispatchEvent(mk(M, "contextmenu", 0)); }
+  }
+  let mcLastPt = { x: 0, y: 0 };
+  function mcTick() {
+    const doc = hkDoc(); if (!doc || !current) { mcStopPlay(); return; }
+    const now = performance.now() - mcBase;
+    while (mcIdx < mcEv.length && mcEv[mcIdx].t <= now) { try { mcFire(doc, mcEv[mcIdx]); } catch (e) {} mcIdx++; }
+    if (mcIdx >= mcEv.length) {
+      if (mcLoop.checked) { mcIdx = 0; mcBase = performance.now() + 150; mcDownKeys.forEach((k) => { try { sendKey(doc, k, "keyup", false); } catch (e) {} }); mcDownKeys.clear(); }
+      else mcStopPlay("Finished.");
+    }
+  }
+  function mcStartPlay() {
+    if (!mcEv.length || !hkDoc()) return;
+    try { pFrame.focus(); } catch (e) {}
+    mcPlaying = true; mcIdx = 0; mcBase = performance.now(); mcDownKeys.clear(); mcDownBtn.clear();
+    mcTimer = setInterval(mcTick, 4); mcRead.textContent = mcLoop.checked ? "Playing on a loop. Click Stop to end." : "Playing..."; mcUI();
+  }
+  function mcStopPlay(msg) {
+    if (!mcPlaying) return;
+    mcPlaying = false; clearInterval(mcTimer); mcTimer = 0;
+    const doc = hkDoc();
+    if (doc) {
+      mcDownKeys.forEach(k => { try { sendKey(doc, k, "keyup", false); } catch (e) {} });
+      mcDownBtn.forEach(b => { try { mcFire(doc, { k: "mu", x: mcLastPt.x, y: mcLastPt.y, b }); } catch (e) {} });
+    }
+    mcDownKeys.clear(); mcDownBtn.clear();
+    mcRead.textContent = msg || "Stopped."; mcUI();
+  }
+  mcRec.addEventListener("click", () => mcRecording ? mcStopRec() : mcStartRec());
+  mcPlay.addEventListener("click", () => mcPlaying ? mcStopPlay() : mcStartPlay());
+  mcClear.addEventListener("click", () => { mcEv = []; mcSave(); mcRead.textContent = "Recording deleted."; mcUI(); });
+  mcBtn.addEventListener("click", () => { const open = mcStrip.classList.contains("hidden"); mcStrip.classList.toggle("hidden", !open); mcBtn.setAttribute("aria-expanded", open ? "true" : "false"); });
+  mcLoop.checked = !!load("cw_mcloop", false); mcLoop.addEventListener("change", () => save("cw_mcloop", mcLoop.checked));
+
+  /* choose exactly where the autoclicker clicks */
+  const pickLay = $("acPickLay"), acMark = $("acMark"), acPickBtn = $("acPick");
+  let markTimer = 0;
+  function showMark(ms) {
+    const fb = pFrame.getBoundingClientRect(), x = acPt.set ? acPt.x : fb.width / 2, y = acPt.set ? acPt.y : fb.height / 2;
+    acMark.style.left = x + "px"; acMark.style.top = y + "px"; acMark.classList.remove("hidden");
+    clearTimeout(markTimer); if (ms) markTimer = setTimeout(() => { if (!acOn) acMark.classList.add("hidden"); }, ms);
+  }
+  acPickBtn.addEventListener("click", () => { if (acOn) acStop(); pickLay.classList.remove("hidden"); acMark.classList.add("hidden"); });
+  pickLay.addEventListener("click", e => {
+    const r = pickLay.getBoundingClientRect(); acPt.x = Math.round(e.clientX - r.left); acPt.y = Math.round(e.clientY - r.top); acPt.set = true;
+    pickLay.classList.add("hidden"); showMark(2500); acRead.textContent = "Spot chosen. Click Start.";
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !pickLay.classList.contains("hidden")) pickLay.classList.add("hidden"); });
   function acStop(msg) {
     acOn = false; clearInterval(acTimer); acTimer = 0;
     acGo.textContent = "Start"; acGo.classList.remove("stop"); acBtn.classList.remove("on");
     acRead.textContent = msg || "Stopped.";
+    try { acMark.classList.add("hidden"); } catch (e) {}
   }
   function acTick() {
     const doc = (() => { try { return pFrame.contentDocument; } catch (e) { return null; } })();
@@ -1374,20 +1622,23 @@
     acDebt += rate * (now - acLast) / 1000; acLast = now;
     const fb = pFrame.getBoundingClientRect();
     const x = acPt.set ? acPt.x : Math.round(fb.width / 2), y = acPt.set ? acPt.y : Math.round(fb.height / 2);
-    const t = acFire(doc, x, y);
+    const t = acMode === "key" ? null : acFire(doc, x, y);
     const start = performance.now();
     let todo = Math.floor(acDebt), done = 0;
-    while (done < todo && performance.now() - start < 10) { const chunk = Math.min(50, todo - done); acDispatch(t, chunk); done += chunk; }
+    while (done < todo && performance.now() - start < 10) { const chunk = Math.min(50, todo - done); (acMode === "key" ? acKeys(doc, chunk) : acDispatch(t, chunk)); done += chunk; }
     acDebt -= done; if (acDebt > rate) acDebt = rate * 0.5;   // computer can't keep up: don't pile up a backlog
     acCount += done;
-    if (now - acStamp >= 500) { acShown = Math.round(acCount * 1000 / (now - acStamp)); acCount = 0; acStamp = now; acRead.textContent = "Clicking " + acShown.toLocaleString() + " per second" + (acShown < rate * 0.9 ? " (your computer's top speed)" : "") + "."; }
+    if (now - acStamp >= 500) { acShown = Math.round(acCount * 1000 / (now - acStamp)); acCount = 0; acStamp = now; acRead.textContent = (acMode === "key" ? "Pressing " : "Clicking ") + acShown.toLocaleString() + " per second" + (acShown < rate * 0.9 ? " (your computer's top speed)" : "") + "."; }
   }
   function acStart() {
     if (!acRateNow()) { acRead.textContent = "Type a number from 1 to " + AC_MAX.toLocaleString() + "."; return; }
     if (!current || !current.doc) return;
+    if (acMode === "key" && !acKey) { acRead.textContent = 'Click "Choose key" and press a key first.'; return; }
     save("cw_acrate", acRateNow());
+    if (acMode === "key") { try { pFrame.focus(); } catch (e) {} }
     acOn = true; acLast = performance.now(); acStamp = acLast; acDebt = 0; acCount = 0;
     acGo.textContent = "Stop"; acGo.classList.add("stop"); acBtn.classList.add("on");
+    if (acMode !== "key") showMark(0);
     acTimer = setInterval(acTick, 8);
   }
   acGo.addEventListener("click", () => acOn ? acStop() : acStart());
@@ -1402,6 +1653,10 @@
     const can = !!(current && current.doc);
     acBtn.disabled = !!current && !can;
     acBtn.title = !current || can ? "Autoclicker" : "The autoclicker is not available for this game";
+    hkBtn.disabled = !!current && !can; hkBtn.title = !current || can ? "Hold a key" : "Holding keys is not available for this game";
+    hkStop(); try { pickLay.classList.add("hidden"); acPt.set = false; } catch (e) {} if (!can) hkStrip.classList.add("hidden");
+    mcBtn.disabled = !!current && !can; mcBtn.title = !current || can ? "Macro recorder" : "Macros are not available for this game";
+    mcStopRec(); mcStopPlay(); if (!can) mcStrip.classList.add("hidden"); if (current) mcLoad();
     if (!can) { if (acOn) acStop(); acStrip.classList.add("hidden"); }
   }
   $("btnClose").addEventListener("click", closePlayer);
@@ -1713,7 +1968,23 @@
     barEl.classList.toggle("incard", on);
   }
 
+  const catBar = $("catBar");
+  function buildCats() {
+    const counts = {}; GAMES.forEach(g => g.cats.forEach(c => { counts[c] = (counts[c] || 0) + 1; }));
+    const list = Object.keys(counts).filter(c => counts[c] >= 3).sort((a, b) => counts[b] - counts[a]);
+    const names = ["All"].concat(favs.length ? ["Favorites"] : [], list);
+    if (cat !== "All" && !names.includes(cat)) cat = "All";
+    catBar.innerHTML = "";
+    names.forEach(n => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = n === "Favorites" ? "\u2605 Favorites" : n;
+      b.className = n === cat ? "on" : "";
+      b.addEventListener("click", () => { cat = n; renderFavs(); renderRecent(); renderGrid(); window.scrollTo({ top: 0 }); });
+      catBar.appendChild(b);
+    });
+    catBar.classList.toggle("hidden", !!current);
+  }
   function renderGrid() {
+    buildCats();
     const filtered = isFiltered();
     barInCard(false);   // put the bar back first, so clearing the side column cannot remove it
     sideL.innerHTML = ""; sideR.innerHTML = "";

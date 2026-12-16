@@ -592,6 +592,7 @@
   .notice.busy { padding: 12px 22px; }
 </style>
 <script src="chatworld-covers.js"></script>
+<script src="chatworld-covers2.js"></script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><canvas id="bgCanvas"></canvas><div class="shade"></div></div>
@@ -1173,7 +1174,31 @@
     { name: "World's Hardest Game 3", img: "c-worlds-hardest-game-3", url: "", gz: "worlds-hardest-game-3", live: "sunny-apples/WCuf.png", cats: ["Arcade"] },
     { name: "Wrestle Bros", img: "c-wrestle-bros", url: "", gz: "wrestle-bros", live: "pepperpurple/1S8S.png", cats: ["Fighting", "Sports"] },
     { name: "YoHoHo.io", img: "c-yohoho-io", url: "", gz: "yohoho-io", live: "baseball-garden/syJm.png", cats: ["Multiplayer"] },
-    { name: "Zrist", img: "c-zrist", url: "", gz: "zrist", live: "crown-snakes/PD0o.png", cats: ["Platformer"] }
+    { name: "Zrist", img: "c-zrist", url: "", gz: "zrist", live: "crown-snakes/PD0o.png", cats: ["Platformer"] },
+    { name: "Celeste Classic", img: "c-celeste", url: "", gz: "celeste", pack: "chatworld-games-36.js", cats: ["Platformer"] },
+    { name: "Just One Boss", img: "c-just-one-boss", url: "", gz: "just-one-boss", pack: "chatworld-games-36.js", cats: ["Action"] },
+    { name: "Mountain Maze", img: "c-mountain-maze", url: "", gz: "mountain-maze", pack: "chatworld-games-36.js", cats: ["Puzzle"] },
+    { name: "Rolling Forests", img: "c-rolling-forests", url: "", gz: "rolling-forests", pack: "chatworld-games-36.js", cats: ["Casual"] },
+    { name: "Edge Not Found", img: "c-edge-not-found", url: "", gz: "edge-not-found", pack: "chatworld-games-36.js", cats: ["Platformer"] },
+    { name: "Fluid Simulator", img: "c-fluid-simulator", url: "", gz: "fluid-simulator", pack: "chatworld-games-36.js", cats: ["Simulation"] },
+    { name: "It's Raining Boxes", img: "c-its-raining-boxes", url: "", gz: "its-raining-boxes", pack: "chatworld-games-36.js", cats: ["Arcade"] },
+    { name: "Ninja vs EvilCorp", img: "c-ninja-vs-evilcorp", url: "", gz: "ninja-vs-evilcorp", pack: "chatworld-games-36.js", cats: ["Platformer"] },
+    { name: "Offline Paradise", img: "c-offline-paradise", url: "", gz: "offline-paradise", pack: "chatworld-games-36.js", cats: ["Arcade"] },
+    { name: "Radius Raid", img: "c-radius-raid", url: "", gz: "radius-raid", pack: "chatworld-games-36.js", cats: ["Shooter"] },
+    { name: "QWOP", img: "c-qwop", url: "", gz: "qwop", pack: "chatworld-games-37.js", ruffle: true, cats: ["Sports"] },
+    { name: "40x Escape", img: "c-40x-escape", url: "", gz: "40x-escape", pack: "chatworld-games-37.js", ruffle: true, cats: ["Puzzle"] },
+    { name: "Stickman Life", img: "c-stickman-life", url: "", gz: "stickman-life", pack: "chatworld-games-37.js", ruffle: true, cats: ["Simulation"] },
+    { name: "Cat Ninja", img: "c-cat-ninja", url: "", gz: "cat-ninja", pack: "chatworld-games-38.js", ruffle: true, cats: ["Action"] },
+    { name: "Raft Wars", img: "c-raft-wars", url: "", gz: "raft-wars", pack: "chatworld-games-39.js", ruffle: true, cats: ["Shooter"] },
+    { name: "Raft Wars 2", img: "c-raft-wars-2", url: "", gz: "raft-wars-2", pack: "chatworld-games-40.js", ruffle: true, cats: ["Shooter"] },
+    { name: "Use Boxmen", img: "c-use-boxmen", url: "", gz: "use-boxmen", pack: "chatworld-games-41.js", ruffle: true, cats: ["Puzzle"] },
+    { name: "Cubefield", img: "c-cubefield", url: "", gz: "cubefield", pack: "chatworld-games-42.js", vfs: true, cats: ["Arcade"] },
+    { name: "Cell Machine", img: "c-cell-machine", url: "", gz: "cell-machine", pack: "chatworld-games-43.js", vfs: true, cats: ["Puzzle"] },
+    { name: "AI Creatures", img: "c-ai-creatures", url: "", gz: "ai-creatures", pack: "chatworld-games-44.js", vfs: true, cats: ["Simulation"] },
+    { name: "A Dance of Fire and Ice", img: "c-a-dance-of-fire-and-ice", url: "", gz: "a-dance-of-fire-and-ice", pack: ["chatworld-games-45.js", "chatworld-games-46.js"], vfs: true, cats: ["Rhythm"] },
+    { name: "Game Inside a Game", img: "c-game-inside-a-game", url: "", gz: "game-inside-a-game", pack: ["chatworld-games-47.js", "chatworld-games-48.js"], vfs: true, cats: ["Puzzle"] },
+    { name: "Glass City", img: "c-glass-city", url: "", gz: "glass-city", pack: "chatworld-games-49.js", vfs: true, cats: ["Adventure"] },
+    { name: "Greybox Testing", img: "c-greybox-testing", url: "", gz: "greybox-testing", pack: ["chatworld-games-50.js", "chatworld-games-51.js", "chatworld-games-52.js"], vfs: true, cats: ["Platformer"] },
   ];
 
   /* Games that live inside this file are turned into a page the first time they're opened. They are shown with srcdoc (not a blob address) so they keep working storage and cookies. */
@@ -1241,7 +1266,7 @@
     }
     if (d.low) box.appendChild(add("p", "We couldn't fully confirm the controls for this game. If something here doesn't work, the game's own on-screen prompts are the best guide.", "note"));
   }
-  const PACK_SIZE = {"chatworld-games-33.js": 25912385, "chatworld-games-34.js": 25912385, "chatworld-games-35.js": 25912377, "chatworld-games-32.js": 18351556, "chatworld-games-29.js": 57530, "chatworld-games-30.js": 15004077, "chatworld-games-31.js": 15004077, "chatworld-games-26.js": 22095996, "chatworld-games-27.js": 22095996, "chatworld-games-28.js": 22095988, "chatworld-games-22.js": 10082856, "chatworld-games-23.js": 22033893, "chatworld-games-24.js": 22033893, "chatworld-games-25.js": 22033889, "chatworld-games-19.js": 20811686, "chatworld-games-20.js": 20811686, "chatworld-games-21.js": 20811686, "chatworld-games-18.js": 2802874, "chatworld-games-17.js": 17372325, "chatworld-games-16.js": 3312448, "chatworld-games-14.js": 18074491, "chatworld-games-15.js": 18074491, "chatworld-games-12.js": 19863252, "chatworld-games-13.js": 19863252, "chatworld-games-1.js": 28303203, "chatworld-games-10.js": 23242937, "chatworld-games-11.js": 30216438, "chatworld-games-2.js": 24394260, "chatworld-games-3.js": 29973333, "chatworld-games-4.js": 20019994, "chatworld-games-5.js": 27610454, "chatworld-games-6.js": 23842653, "chatworld-games-7.js": 26917815, "chatworld-games-8.js": 29045832, "chatworld-games-9.js": 13841740};   // bytes, used for the download percentage
+  const PACK_SIZE = {"chatworld-games-45.js": 13378540, "chatworld-games-46.js": 13378540, "chatworld-games-47.js": 23993779, "chatworld-games-48.js": 23993775, "chatworld-games-49.js": 23639225, "chatworld-games-50.js": 18455720, "chatworld-games-51.js": 18455720, "chatworld-games-52.js": 18455720, "chatworld-games-42.js": 736264, "chatworld-games-43.js": 14181715, "chatworld-games-44.js": 13089443, "chatworld-games-36.js": 2345147, "chatworld-games-37.js": 3990242, "chatworld-games-38.js": 4217196, "chatworld-games-39.js": 2631596, "chatworld-games-40.js": 5533674, "chatworld-games-41.js": 6293501, "chatworld-ruffle.js": 12935898, "chatworld-games-33.js": 25912385, "chatworld-games-34.js": 25912385, "chatworld-games-35.js": 25912377, "chatworld-games-32.js": 18351556, "chatworld-games-29.js": 57530, "chatworld-games-30.js": 15004077, "chatworld-games-31.js": 15004077, "chatworld-games-26.js": 22095996, "chatworld-games-27.js": 22095996, "chatworld-games-28.js": 22095988, "chatworld-games-22.js": 10082856, "chatworld-games-23.js": 22033893, "chatworld-games-24.js": 22033893, "chatworld-games-25.js": 22033889, "chatworld-games-19.js": 20811686, "chatworld-games-20.js": 20811686, "chatworld-games-21.js": 20811686, "chatworld-games-18.js": 2802874, "chatworld-games-17.js": 17372325, "chatworld-games-16.js": 3312448, "chatworld-games-14.js": 18074491, "chatworld-games-15.js": 18074491, "chatworld-games-12.js": 19863252, "chatworld-games-13.js": 19863252, "chatworld-games-1.js": 28303203, "chatworld-games-10.js": 23242937, "chatworld-games-11.js": 30216438, "chatworld-games-2.js": 24394260, "chatworld-games-3.js": 29973333, "chatworld-games-4.js": 20019994, "chatworld-games-5.js": 27610454, "chatworld-games-6.js": 23842653, "chatworld-games-7.js": 26917815, "chatworld-games-8.js": 29045832, "chatworld-games-9.js": 13841740};   // bytes, used for the download percentage
   const loaderEl = $("loader"), loaderFill = $("loaderFill"), loaderText = $("loaderText"), loaderName = $("loaderName");
   let loaderTimer = 0;
   /* Loading bar over the player. pct = null means "working, no percentage" (a sliding bar). */
@@ -1385,6 +1410,63 @@
     if (method === 0) return new TextDecoder().decode(data);
     return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
   }
+  /* Flash games: the Ruffle player is stored once (chatworld-ruffle.js) and added to the game when it opens */
+  async function packBytes(b64) {
+    const bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer();
+  }
+  let ruffleCache = null;
+  async function addRuffle(doc) {
+    if (!ruffleCache) {
+      await loadPack("chatworld-ruffle.js");
+      const P = window.CW_PACKS || {};
+      const js = new TextDecoder().decode(await packBytes(P["ruffle-js"]));
+      const w1 = URL.createObjectURL(new Blob([await packBytes(P["ruffle-w1"])], { type: "application/wasm" }));
+      const w2 = URL.createObjectURL(new Blob([await packBytes(P["ruffle-w2"])], { type: "application/wasm" }));
+      ruffleCache = "<script>window.RufflePlayer={config:{publicPath:'https://ruffle.invalid/'}};window['c1c1a8b2293497a31e49.wasm']='" + w1 + "';window['dd0be85ee9c2092132d1.wasm']='" + w2 + "';<\/script>" +
+        "<script>" + js + "<\/script>" +
+        "<script>(function(){var d=window.data||'';var b=atob(d.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);" +
+        "var u=URL.createObjectURL(new Blob([a],{type:'application/x-shockwave-flash'}));var rp=window.RufflePlayer.newest().createPlayer();rp.style.width='100%';rp.style.height='100%';document.body.appendChild(rp);rp.load({url:u,allowScriptAccess:false,autoplay:'auto',unmuteOverlay:'visible',letterbox:'on',contextMenu:'off'});})();<\/script>";
+    }
+    return doc.replace("<!--CWRUFFLE-->", () => ruffleCache);
+  }
+
+  /* Games that came as a folder of files: the files are kept together and turned into in-memory files when the game opens */
+  const VFS_MIME = { js: "text/javascript", css: "text/css", html: "text/html", json: "application/json", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", svg: "image/svg+xml", wasm: "application/wasm", mp3: "audio/mpeg", ogg: "audio/ogg", wav: "audio/wav", woff: "font/woff", woff2: "font/woff2", ttf: "font/ttf", ico: "image/x-icon", webp: "image/webp" };
+  function buildVfs(txt) {
+    const pk = JSON.parse(txt), map = {};
+    const norm = u => decodeURIComponent(String(u).split("#")[0].split("?")[0]).replace(/^(\.\/)+/, "").replace(/^\/+/, "");
+    for (const p in pk.files) {
+      const f = pk.files[p], ext = (p.split(".").pop() || "").toLowerCase();
+      let data;
+      if (f.t) data = f.d;
+      else { const bin = atob(f.d), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); data = a; }
+      map[p] = URL.createObjectURL(new Blob([data], { type: VFS_MIME[ext] || "application/octet-stream" }));
+    }
+    let html = pk.files[pk.main].d;
+    html = html.replace(/(\s(?:src|href)\s*=\s*)(["'])([^"']+)\2/gi, (m, a, q, u) => {
+      if (/^(blob:|data:|https?:|\/\/|#|javascript:)/i.test(u)) return m;
+      const n = norm(u); return map[n] ? a + q + map[n] + q : m;
+    });
+    const shimJs = "(function(){var V=" + JSON.stringify(map) + ";var RX=/^(blob:|data:|https?:|\\/\\/|#|javascript:|about:)/i;function R(u){if(typeof u==='string'&&u.indexOf('https://cw.invalid/')===0)u=u.slice(19);if(typeof u!=='string'||RX.test(u))return u;var p;try{p=decodeURIComponent(u.split('#')[0].split('?')[0]).replace(/^(\\.\\/)+/,'').replace(/^\\/+/,'');}catch(e){return u;}return V[p]||u;}" +
+      "function H(s){return String(s).replace(/(\\s(?:src|href)\\s*=\\s*)([\"'])([^\"']+)\\2/gi,function(m,a,q,u){var r=R(u);return r===u?m:a+q+r+q;});}" +
+      "function S(w){if(!w||w.__cwv)return;try{w.__cwv=1;w.URL=new Proxy(w.URL,{construct:function(t,a){if(typeof a[1]==='string'&&/^about:/.test(a[1]))a[1]='https://cw.invalid/';return new t(a[0],a[1]);}});" +
+      "function P(proto,prop){if(!proto)return;var d=Object.getOwnPropertyDescriptor(proto,prop);if(!d||!d.set)return;Object.defineProperty(proto,prop,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){d.set.call(this,R(v));}});}" +
+      "P(w.HTMLScriptElement.prototype,'src');P(w.HTMLImageElement.prototype,'src');P(w.HTMLLinkElement.prototype,'href');P(w.HTMLSourceElement.prototype,'src');P(w.HTMLMediaElement.prototype,'src');" +
+      "var sa=w.Element.prototype.setAttribute;w.Element.prototype.setAttribute=function(n,v){if(n==='src'||n==='href')v=R(v);return sa.call(this,n,v);};" +
+      "var of=w.fetch;if(of)w.fetch=function(a,b){if(typeof a==='string')a=R(a);return of.call(this,a,b);};" +
+      "var xo=w.XMLHttpRequest.prototype.open;w.XMLHttpRequest.prototype.open=function(m,u){arguments[1]=R(u);return xo.apply(this,arguments);};" +
+      "var dw=w.Document.prototype.write;w.Document.prototype.write=function(){var a=[].slice.call(arguments).map(H);return dw.apply(this,a);};" +
+      "var dl=w.Document.prototype.writeln;w.Document.prototype.writeln=function(){var a=[].slice.call(arguments).map(H);return dl.apply(this,a);};" +
+      "var ac=w.Node.prototype.appendChild;w.Node.prototype.appendChild=function(n){var r=ac.call(this,n);try{if(n&&n.tagName==='IFRAME'&&!n.getAttribute('src'))S(n.contentWindow);}catch(e){}return r;};" +
+      "var ib=w.Node.prototype.insertBefore;w.Node.prototype.insertBefore=function(n,x){var r=ib.call(this,n,x);try{if(n&&n.tagName==='IFRAME'&&!n.getAttribute('src'))S(n.contentWindow);}catch(e){}return r;};" +
+      "}catch(e){}}S(window);})();";
+    const shim = '<base href="https://cw.invalid/">' + "<script>" + shimJs.replace(/<\/script/gi, "<\\/script") + "<\/script>";
+    const m = /<head[^>]*>/i.exec(html);
+    return m ? html.slice(0, m.index + m[0].length) + shim + html.slice(m.index + m[0].length) : shim + html;
+  }
+
   async function doUnpack(g) {
     try {
       if (g.live) {
@@ -1426,6 +1508,8 @@
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       g.doc = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"))).text();
       if (g.fix) g.fix.forEach(([from, to]) => { g.doc = g.doc.split(from).join(to); });   // small compatibility fixes
+      if (g.ruffle) g.doc = await addRuffle(g.doc);
+      if (g.vfs) g.doc = buildVfs(g.doc);
       hideBusy();
     } catch (e) {
       hideBusy();
